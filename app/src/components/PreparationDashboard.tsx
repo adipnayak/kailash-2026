@@ -287,7 +287,13 @@ function totalBlocking(statusMap: StatusMap): number {
 
 export function PreparationDashboard() {
   const journey = useJourneyState();
-  const [statusMap, setStatusMap] = useState<StatusMap>({});
+  // Initialize from localStorage directly (lazy initializer) rather than
+  // starting at {} and loading in a useEffect. The old load-then-persist
+  // effect pair raced: the persist effect could fire once with the empty
+  // initial state before the load effect's setState flushed, overwriting
+  // saved progress with {} on mount. Reading synchronously on first render
+  // removes the race entirely.
+  const [statusMap, setStatusMap] = useState<StatusMap>(() => loadStatus());
   const headerRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLOListElement>(null);
 
@@ -349,12 +355,9 @@ export function PreparationDashboard() {
     window.scrollTo({ top, behavior: 'smooth' });
   }, []);
 
-  // Load from localStorage on mount. Migrate/purge old keys.
-  useEffect(() => {
-    setStatusMap(loadStatus());
-  }, []);
-
-  // Persist on every change
+  // Persist on every change. Initial load (with old-key migration/purge)
+  // happens synchronously in the useState lazy initializer above, so there
+  // is no separate mount-time load effect here.
   useEffect(() => {
     saveStatus(statusMap);
   }, [statusMap]);
