@@ -5,8 +5,10 @@
  *
  * v4 hero-bento: rebuilt as aliimam BentoGrid layout.
  *   - 4-col grid (lg), 3-col (md), 2-col (base)
- *   - Before phase: Hero card 2x2 + 6 stat tiles + Outstanding prep card
- *   - During/After: share the same bento shell with adapted content
+ *   - Before phase: Hero card 2x2 + 6 stat tiles + prep summary card
+ *   - During phase: live-trip tiles + the same tappable prep summary card
+ *     (PrepSummaryCard), so the checklist stays reachable from Overview
+ *   - After phase: same bento shell, no prep card (clean completion view)
  *
  * Anti-AI typography: 0 em-dashes, 0 en-dashes, 0 smart quotes, 0 emojis.
  * Devotional budget: JAI_BHOLE_NATH x1, YATRA_SAMPOORNA x1 (single import each).
@@ -89,6 +91,96 @@ function usePrepProgress(): {
 }
 
 // ---------------------------------------------------------------------------
+// Prep summary card: tappable bento tile shared by Before and During bentos.
+// Diagonal stripe overlay marks it as an interactive tile. Reads prep
+// progress itself (usePrepProgress is module-scoped and phase-agnostic) so
+// callers only need to pass onTab for the tap-to-Prepare navigation.
+// ---------------------------------------------------------------------------
+function PrepSummaryCard({ onTab }: { onTab: (t: Tab) => void }) {
+  const listRef = useRef<HTMLUListElement>(null);
+  const { completed, total, doneSet, itemPct } = usePrepProgress();
+  // Use item-level pct for the bar so any single tap on Prepare moves it
+  // (avoids the "5 items checked but bar still 0%" trap when no full
+  // category is done yet).
+  const pct = itemPct;
+
+  useGSAP(() => {
+    if (!listRef.current) return;
+    const items = listRef.current.querySelectorAll('li');
+    gsap.fromTo(
+      items,
+      { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, stagger: 0.08, duration: 0.4, ease: 'power2.out', delay: 0.6 },
+    );
+  }, []);
+
+  return (
+    <BentoGridItem
+      colSpan={2}
+      className="flex flex-col gap-4"
+      onClick={() => onTab('prepare')}
+      ariaLabel={`Open Prepare tab. ${total - completed} of ${total} things left.`}
+      style={{
+        backgroundImage:
+          'repeating-linear-gradient(45deg, transparent 0, transparent 4px, color-mix(in oklch, var(--muted-foreground) 8%, transparent) 4px, color-mix(in oklch, var(--muted-foreground) 8%, transparent) 5px)',
+      }}
+    >
+      <div className="flex items-baseline justify-between">
+        <p className="font-mono text-xs text-muted-foreground uppercase tracking-widest">
+          {total - completed} of {total} things left
+        </p>
+        <span className="font-mono text-xs text-sacred uppercase tracking-widest">
+          Tap to prep
+        </span>
+      </div>
+      <ul ref={listRef} className="space-y-2 flex-1">
+        {PREP_ITEMS.map((item) => {
+          const done = doneSet.has(item.id);
+          return (
+            <li
+              key={item.id}
+              className={
+                'flex items-center gap-2 font-mono text-sm ' +
+                (done ? 'text-muted-foreground line-through' : 'text-foreground')
+              }
+            >
+              <span
+                className={
+                  'inline-flex items-center justify-center w-4 h-4 border-2 flex-shrink-0 ' +
+                  (done
+                    ? 'bg-emerald border-emerald text-background'
+                    : 'border-foreground bg-background')
+                }
+                aria-hidden
+              >
+                {done && (
+                  <svg viewBox="0 0 12 12" className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="2,6 5,9 10,3" />
+                  </svg>
+                )}
+              </span>
+              {item.label}
+            </li>
+          );
+        })}
+      </ul>
+      <div className="space-y-2">
+        <div className="flex justify-between font-mono text-xs text-muted-foreground">
+          <span>Preparation</span>
+          <span>{pct}%</span>
+        </div>
+        <div className="h-1 w-full bg-border rounded-full overflow-hidden">
+          <div
+            className="h-full bg-sacred transition-all duration-700"
+            style={{ width: pct + '%' }}
+          />
+        </div>
+      </div>
+    </BentoGridItem>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Stat tile: canonical pattern per Adip spec
 // ---------------------------------------------------------------------------
 interface StatTileProps {
@@ -137,13 +229,7 @@ function ConnIcon({ status }: { status: 'good' | 'intermittent' | 'offline' }) {
 // ---------------------------------------------------------------------------
 function BeforeBento({ state, onTab }: { state: JourneyState; onTab: (t: Tab) => void }) {
   const countdownRef = useRef<HTMLSpanElement>(null);
-  const listRef = useRef<HTMLUListElement>(null);
-  const { completed, total, doneSet, itemPct } = usePrepProgress();
   const { coldest, warmest } = useLiveTripExtremes();
-  // Use item-level pct for the bar so any single tap on Prepare moves it
-  // (avoids the "5 items checked but bar still 0%" trap when no full
-  // category is done yet).
-  const pct = itemPct;
 
   useGSAP(() => {
     if (!countdownRef.current) return;
@@ -159,16 +245,6 @@ function BeforeBento({ state, onTab }: { state: JourneyState; onTab: (t: Tab) =>
       },
     });
   }, [state.daysToDeparture]);
-
-  useGSAP(() => {
-    if (!listRef.current) return;
-    const items = listRef.current.querySelectorAll('li');
-    gsap.fromTo(
-      items,
-      { opacity: 0, y: 8 },
-      { opacity: 1, y: 0, stagger: 0.08, duration: 0.4, ease: 'power2.out', delay: 0.6 },
-    );
-  }, []);
 
   return (
     <BentoGrid cols={{ base: 2, md: 3, lg: 4 }}>
@@ -250,68 +326,7 @@ function BeforeBento({ state, onTab }: { state: JourneyState; onTab: (t: Tab) =>
 
       {/* Outstanding prep card -- tap to jump to Prepare tab.
           Diagonal stripe overlay marks this as the one interactive bento tile. */}
-      <BentoGridItem
-        colSpan={2}
-        className="flex flex-col gap-4"
-        onClick={() => onTab('prepare')}
-        ariaLabel={`Open Prepare tab. ${total - completed} of ${total} things left.`}
-        style={{
-          backgroundImage:
-            'repeating-linear-gradient(45deg, transparent 0, transparent 4px, color-mix(in oklch, var(--muted-foreground) 8%, transparent) 4px, color-mix(in oklch, var(--muted-foreground) 8%, transparent) 5px)',
-        }}
-      >
-        <div className="flex items-baseline justify-between">
-          <p className="font-mono text-xs text-muted-foreground uppercase tracking-widest">
-            {total - completed} of {total} things left
-          </p>
-          <span className="font-mono text-xs text-sacred uppercase tracking-widest">
-            Tap to prep
-          </span>
-        </div>
-        <ul ref={listRef} className="space-y-2 flex-1">
-          {PREP_ITEMS.map((item) => {
-            const done = doneSet.has(item.id);
-            return (
-              <li
-                key={item.id}
-                className={
-                  'flex items-center gap-2 font-mono text-sm ' +
-                  (done ? 'text-muted-foreground line-through' : 'text-foreground')
-                }
-              >
-                <span
-                  className={
-                    'inline-flex items-center justify-center w-4 h-4 border-2 flex-shrink-0 ' +
-                    (done
-                      ? 'bg-emerald border-emerald text-background'
-                      : 'border-foreground bg-background')
-                  }
-                  aria-hidden
-                >
-                  {done && (
-                    <svg viewBox="0 0 12 12" className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="2,6 5,9 10,3" />
-                    </svg>
-                  )}
-                </span>
-                {item.label}
-              </li>
-            );
-          })}
-        </ul>
-        <div className="space-y-2">
-          <div className="flex justify-between font-mono text-xs text-muted-foreground">
-            <span>Preparation</span>
-            <span>{pct}%</span>
-          </div>
-          <div className="h-1 w-full bg-border rounded-full overflow-hidden">
-            <div
-              className="h-full bg-sacred transition-all duration-700"
-              style={{ width: pct + '%' }}
-            />
-          </div>
-        </div>
-      </BentoGridItem>
+      <PrepSummaryCard onTab={onTab} />
 
       {/* Stat 3: Coldest expected (live or climatology) */}
       <BentoGridItem>
@@ -497,6 +512,10 @@ function DuringBento({ state, onTab }: { state: JourneyState; onTab: (t: Tab) =>
           </div>
         </div>
       </BentoGridItem>
+
+      {/* Prep summary card -- same tappable tile as Before phase, so the
+          checklist stays one tap away from Overview during the trip. */}
+      <PrepSummaryCard onTab={onTab} />
 
       <BentoGridItem>
         <StatTile

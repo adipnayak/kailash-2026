@@ -1,8 +1,8 @@
 /**
  * PreparationDashboard.
  * 5-category trip checklist with localStorage persistence (kailash_prep_v2).
- * Visible only in BEFORE phase. Hidden during and after.
- * PRD reference: section 8 (Preparation Dashboard).
+ * Visible in every phase: before, during, and after the trip.
+ * PRD reference: section 8 (Preparation Dashboard), section 9 (v2.13).
  *
  * Categories: Passport, Flights, Medical (optional), Connectivity, Packing.
  * Insurance category removed as of v4 spec.
@@ -12,7 +12,8 @@
  * state -- no auto-sort -- so users can find what they were looking at.
  *
  * Before phase: red ACTION NEEDED rows expand with blocking copy.
- * During / After: component returns null.
+ * During / After: same checklist stays tappable. A phase-aware banner
+ * reframes the intent (daily carry check / packing record).
  *
  * Anti-AI rules: 0 em-dashes, 0 en-dashes, 0 smart quotes, 0 emojis.
  */
@@ -372,8 +373,10 @@ export function PreparationDashboard() {
     return () => ctx.revert();
   }, []);
 
-  // BEFORE phase only
-  if (journey.phase !== 'before') return null;
+  // Rendered in every phase. Before: get-ready checklist. During: a
+  // daily "am I still carrying everything" check. After: a packing
+  // record. State persists in localStorage so nothing resets across
+  // the phase flip. (Was previously gated to before-phase only.)
 
   function handleCycle(itemId: string) {
     setStatusMap((prev) => {
@@ -415,12 +418,33 @@ export function PreparationDashboard() {
             </p>
           </div>
 
+          {/* Phase-aware intro banner. During the trip this checklist becomes
+              a daily "am I still carrying everything" check. */}
+          {journey.phase === 'during' && (
+            <div className="mb-6 border-l-4 border-sacred bg-card px-4 py-3">
+              <p className="text-sm text-foreground leading-snug">
+                You are on the trip. Use this each morning to check you are still carrying everything. Your ticks stay saved on this device.
+              </p>
+            </div>
+          )}
+          {journey.phase === 'after' && (
+            <div className="mb-6 border-l-4 border-border bg-card px-4 py-3">
+              <p className="text-sm text-muted-foreground leading-snug">
+                Your packing record for the trip.
+              </p>
+            </div>
+          )}
+
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-sm text-muted-foreground">
-                {daysToDeparture > 0
-                  ? `${daysToDeparture} day${daysToDeparture === 1 ? '' : 's'} to departure`
-                  : 'Departure day'}
+                {journey.phase === 'during'
+                  ? `Day ${journey.tripDayIndex} of 13`
+                  : journey.phase === 'after'
+                    ? 'Yatra complete'
+                    : daysToDeparture > 0
+                      ? `${daysToDeparture} day${daysToDeparture === 1 ? '' : 's'} to departure`
+                      : 'Departure day'}
               </p>
             </div>
             <div className="flex items-center gap-4">
