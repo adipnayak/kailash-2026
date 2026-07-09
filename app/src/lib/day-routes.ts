@@ -33,8 +33,8 @@ interface DayRoute {
 const DAY_ROUTES: DayRoute[] = [
   { day: 1,  start: 'bom',        end: 'ktm'        },
   { day: 2,  start: 'ktm'                            },
-  { day: 3,  start: 'ktm',        end: 'lhasa'      },
-  { day: 4,  start: 'lhasa'                          },
+  { day: 3,  start: 'ktm'                            },
+  { day: 4,  start: 'ktm',        end: 'lhasa'      },
   { day: 5,  start: 'lhasa',      end: 'mansarovar' },
   { day: 6,  start: 'mansarovar'                     },
   { day: 7,  start: 'mansarovar', end: 'dirapuk'    },

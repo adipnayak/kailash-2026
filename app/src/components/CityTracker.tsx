@@ -148,8 +148,8 @@ function routeToStored(
 const DAY_TO_INDEX_IN: Record<number, number> = {
   1: 1,   // Kathmandu (first)
   2: 1,   // Kathmandu (first)
-  3: 2,   // Lhasa (first)
-  4: 2,   // Lhasa (first)
+  3: 1,   // Kathmandu (first) -- extra day, Tibet permit delayed
+  4: 2,   // Lhasa (first) -- fly-in day (was Day 3 before the delay)
   5: 4,   // Mansarovar
   6: 4,   // Mansarovar
   7: 6,   // Dirapuk
@@ -164,8 +164,8 @@ const DAY_TO_INDEX_IN: Record<number, number> = {
 const DAY_TO_INDEX_FALLBACK: Record<number, number> = {
   1: 0,   // Kathmandu (first)
   2: 0,   // Kathmandu (first)
-  3: 1,   // Lhasa (first)
-  4: 1,   // Lhasa (first)
+  3: 0,   // Kathmandu (first) -- extra day, Tibet permit delayed
+  4: 1,   // Lhasa (first) -- fly-in day (was Day 3 before the delay)
   5: 3,   // Mansarovar
   6: 3,   // Mansarovar
   7: 5,   // Dirapuk
