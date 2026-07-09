@@ -170,6 +170,28 @@ export function ItineraryTab({ phase }: { phase: JourneyState }) {
     strip.scrollBy({ left: delta, behavior: 'smooth' });
   }, [activeDay, activeBookend]);
 
+  // On mount during the trip, scroll the page to today's day card so the
+  // itinerary opens at "where the group is now" instead of at Day 1. During
+  // phase only. The deps (phase, tripDayIndex) are stable for a session, so
+  // this runs once per real mount. No ref guard: it would defeat StrictMode's
+  // dev-only mount/cleanup/remount cycle (the cleanup clears the pending
+  // timeout, so exactly one scroll fires either way). The scrollspy then
+  // activates today's chip and centers it in the strip.
+  useEffect(() => {
+    if (phase.phase !== 'during') return;
+    const dayNum = phase.tripDayIndex;
+    if (dayNum < 1 || dayNum > 13) return;
+    // Defer so the day cards (and their lazy-mounted maps) have laid out
+    // before we measure the target offset.
+    const t = window.setTimeout(() => {
+      const el = document.getElementById('day-' + dayNum);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 100;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }, 450);
+    return () => window.clearTimeout(t);
+  }, [phase.phase, phase.tripDayIndex]);
+
   const toggleDay = useCallback((dayNum: number) => {
     setExpandedDays((prev) => {
       const next = new Set(prev);
@@ -251,24 +273,34 @@ export function ItineraryTab({ phase }: { phase: JourneyState }) {
                 const isDolmaLa = d.day === 8;
                 const isOpen = expandedDays.has(d.day);
                 const isActive = activeDay === d.day;
+                // A day is "done" once the group has moved past it (or the whole
+                // trip is over). Done chips read as deactivated but stay tappable
+                // so families can still open a past day to review it.
+                const isPast =
+                  phase.phase === 'after' ||
+                  (phase.phase === 'during' && phase.tripDayIndex > d.day);
                 return (
                   <li key={'day-' + d.day + '-' + idx} className="shrink-0">
                     <button
                       type="button"
                       data-day={d.day}
                       onClick={() => jumpToDay(d.day)}
-                      aria-label={'Jump to Day ' + d.day}
+                      aria-label={
+                        'Jump to Day ' + d.day + (isToday ? ' (today)' : isPast ? ' (done)' : '')
+                      }
                       aria-pressed={isOpen}
-                      aria-current={isActive ? 'true' : undefined}
+                      aria-current={isActive ? 'true' : isToday ? 'date' : undefined}
                       style={{ touchAction: 'manipulation', WebkitTapHighlightColor: 'rgba(0,0,0,0.05)' }}
                       className={
-                        'flex flex-col items-center gap-0.5 rounded-none border px-3 py-2 font-mono cursor-pointer transition-colors ' +
+                        'flex flex-col items-center gap-0.5 rounded-none border px-3 py-2 font-mono cursor-pointer transition-all ' +
                         (isActive
                           ? 'border-primary bg-primary text-primary-foreground'
+                          : isToday
+                          ? 'border-primary bg-card text-foreground ring-1 ring-primary'
+                          : isPast
+                          ? 'border-border bg-card text-muted-foreground opacity-45 hover:opacity-100'
                           : isOpen
                           ? 'border-primary bg-secondary text-foreground'
-                          : isToday
-                          ? 'border-primary bg-card text-foreground'
                           : isDolmaLa
                           ? 'border-destructive/40 bg-destructive/5 text-destructive'
                           : 'border-border bg-card text-muted-foreground hover:text-foreground')
@@ -279,6 +311,8 @@ export function ItineraryTab({ phase }: { phase: JourneyState }) {
                       <span className="flex items-center gap-1 text-xs">
                         {isToday ? (
                           <Icon name="schedule" size={10} />
+                        ) : isPast ? (
+                          <Icon name="check" size={10} />
                         ) : isDolmaLa ? (
                           <Icon name="landscape" size={10} />
                         ) : (
