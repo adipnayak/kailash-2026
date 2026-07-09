@@ -192,7 +192,7 @@ export function ConnectivityRibbon() {
 
           {/* GFW callout: visible when any day has GFW note */}
           <span className="font-sans text-xs text-muted-foreground">
-            D3-D10: some apps blocked in Tibet. VPN app needed for WhatsApp.
+            D4-D10: some apps blocked in Tibet. VPN app needed for WhatsApp.
           </span>
 
           {/* Sherpa sat-phone note: shown in before + during offline phase */}

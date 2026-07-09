@@ -75,7 +75,7 @@ export const DIAMOX_REGIME: DiamoxDose[] = [
     mg: 125,
     tabs: '1',
     schedule: 'twice-daily',
-    use: 'Maintenance (first altitude jump to Lhasa)',
+    use: 'Maintenance (extra day in Kathmandu)',
   },
   {
     dateISO: '2026-07-10',
@@ -86,7 +86,7 @@ export const DIAMOX_REGIME: DiamoxDose[] = [
     mg: 125,
     tabs: '1',
     schedule: 'twice-daily',
-    use: 'Maintenance',
+    use: 'Maintenance (first altitude jump to Lhasa)',
   },
   {
     dateISO: '2026-07-11',

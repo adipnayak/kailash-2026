@@ -34,14 +34,12 @@ export interface DayStop {
 const BOM_AIRPORT: Omit<DayStop, 'modeNext'> = { lat: 19.0896, lng: 72.8656, label: 'Mumbai Airport' };
 const KTM_AIRPORT: Omit<DayStop, 'modeNext'> = { lat: 27.6966, lng: 85.3591, label: 'KTM Airport' };
 const KTM_MARRIOTT: Omit<DayStop, 'modeNext'> = { lat: 27.7117, lng: 85.3340, label: 'Marriott KTM' };
-const KTM_EMBASSY: Omit<DayStop, 'modeNext'> = { lat: 27.7113, lng: 85.3273, label: 'Indian Embassy' };
 const PASHUPATINATH: Omit<DayStop, 'modeNext'> = { lat: 27.7104, lng: 85.3489, label: 'Pashupatinath' };
 const BOUDHANATH: Omit<DayStop, 'modeNext'> = { lat: 27.7215, lng: 85.3618, label: 'Boudhanath Stupa' };
 const LXA_AIRPORT: Omit<DayStop, 'modeNext'> = { lat: 29.2978, lng: 90.9119, label: 'Lhasa Airport' };
 const LHASA_HOTEL: Omit<DayStop, 'modeNext'> = { lat: 29.6543, lng: 91.1283, label: 'St Regis Lhasa' };
-const JOKHANG: Omit<DayStop, 'modeNext'> = { lat: 29.6531, lng: 91.1313, label: 'Jokhang Temple' };
-const BARKHOR: Omit<DayStop, 'modeNext'> = { lat: 29.6537, lng: 91.1318, label: 'Barkhor Street' };
-const POTALA: Omit<DayStop, 'modeNext'> = { lat: 29.6573, lng: 91.1166, label: 'Potala Palace' };
+// JOKHANG / BARKHOR / POTALA removed with the Lhasa acclimatization day
+// (dropped when the permit delay pushed the Lhasa crossing to Day 4).
 // Purang / Burang Airport (south of Mt Kailash, near the Tibet-Nepal
 // border). ~1 hour drive to Darchen, ~1.5 hour to the Mansarovar
 // hotels. Previously the data pointed at Ali / Ngari Gunsa (NGQ,
@@ -92,28 +90,25 @@ const DAY_STOPS_TABLE: Record<number, DayStop[]> = {
   // Day 1 · arrive KTM, transfer to hotel.
   1: [withMode(KTM_AIRPORT, 'drive'), withMode(KTM_MARRIOTT)],
 
-  // Day 2 · KTM city: embassy NOC + Pashupatinath darshan, back to hotel.
+  // Day 2 · extra day in Kathmandu (Tibet permit delayed): Pashupatinath
+  // darshan, back to hotel.
   2: [
     withMode(KTM_MARRIOTT, 'drive'),
-    withMode(KTM_EMBASSY, 'drive'),
     withMode(PASHUPATINATH, 'drive'),
     withMode(KTM_MARRIOTT),
   ],
 
-  // Day 3 · transfer to KTM airport, fly to Lhasa, transfer to hotel.
+  // Day 3 · extra day in Kathmandu while the Tibet permit clears. City stays.
   3: [
+    withMode(KTM_MARRIOTT),
+  ],
+
+  // Day 4 · transfer to KTM airport, fly to Lhasa, transfer to hotel.
+  // (Was Day 3 before the permit delay pushed the Lhasa crossing one day.)
+  4: [
     withMode(KTM_MARRIOTT, 'drive'),
     withMode(KTM_AIRPORT, 'flight'),
     withMode(LXA_AIRPORT, 'drive'),
-    withMode(LHASA_HOTEL),
-  ],
-
-  // Day 4 · Lhasa acclimatization: Jokhang + Barkhor + Potala loop.
-  4: [
-    withMode(LHASA_HOTEL, 'drive'),
-    withMode(JOKHANG, 'walk'),
-    withMode(BARKHOR, 'drive'),
-    withMode(POTALA, 'drive'),
     withMode(LHASA_HOTEL),
   ],
 
