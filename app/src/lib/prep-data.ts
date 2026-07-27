@@ -20,6 +20,7 @@ export interface CheckItem {
   blocking: string;
   defaultStatus: ItemStatus;
   suggested?: boolean;
+  why?: string; // mechanism / spec. Always visible on expand, regardless of status or category.
 }
 
 export interface Category {
@@ -88,6 +89,7 @@ export const CATEGORIES: Category[] = [
         label: 'PNR shared with operator and emergency contact',
         blocking: 'Operator and emergency contact both need your flight details.',
         defaultStatus: 'action-needed',
+        why: 'Share it as soon as you book, not close to departure, so both the operator and your emergency contact have it on file if a flight changes.',
       },
     ],
   },
@@ -101,6 +103,7 @@ export const CATEGORIES: Category[] = [
         label: 'Diamox prescription obtained from doctor',
         blocking: 'Consult your doctor for Acetazolamide 250 mg prescription. Start 2 to 3 days before departure.',
         defaultStatus: 'action-needed',
+        why: 'This checklist already says to start 2 to 3 days before departure, so the doctor consult needs to happen well before packing day, not the week of.',
       },
       {
         id: 'medical-insurance',
@@ -293,7 +296,7 @@ export const CATEGORIES: Category[] = [
     optional: false,
     items: [
       { id: 'carry-sunglasses', label: 'Sunglasses (UV400)', blocking: 'Snow blindness at 5,630 m is a real injury. UV400 mandatory.', defaultStatus: 'action-needed' },
-      { id: 'carry-sunscreen', label: 'Sunscreen SPF 50+', blocking: 'High-altitude sun burns exposed skin within an hour.', defaultStatus: 'action-needed' },
+      { id: 'carry-sunscreen', label: 'Sunscreen SPF 50+', blocking: 'High-altitude sun burns exposed skin within an hour.', defaultStatus: 'action-needed', why: 'This checklist already flags exposed skin burning within an hour at altitude. Pack enough to reapply through the day, not just once in the morning.' },
       { id: 'carry-lipbalm', label: 'Lip balm with SPF', blocking: 'Lips crack fast at altitude + sun. SPF-rated.', defaultStatus: 'action-needed' },
       { id: 'carry-moisturizer', label: 'Moisturizer', blocking: 'Dry Tibet air cracks skin within 2-3 days.', defaultStatus: 'action-needed' },
       { id: 'sg-vaseline-lip', label: 'Vaseline Lip Care (Original lip balm stick, 4.8g)', blocking: 'Yatri-recommended. Not operator-mandated.', defaultStatus: 'action-needed', suggested: true },

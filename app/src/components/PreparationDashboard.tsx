@@ -172,6 +172,18 @@ function ItemRow({ item, status, isOptionalCategory, onCycle }: ItemRowProps) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* `why` is unconditional: it renders regardless of status (complete
+          or action-needed) and regardless of category (including optional
+          categories like Medical, where `blocking` never shows). Muted
+          styling keeps it visually distinct from `blocking` so the two can
+          coexist on the same row without inheriting each other's conditions. */}
+      {item.why && (
+        <div className="flex gap-2 px-4 pb-4 pl-12">
+          <div className="mt-1 h-2 w-2 shrink-0 rounded-full bg-muted-foreground" />
+          <p className="text-xs leading-relaxed text-muted-foreground">{item.why}</p>
+        </div>
+      )}
     </div>
   );
 }
