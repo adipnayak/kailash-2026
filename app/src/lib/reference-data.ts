@@ -486,6 +486,69 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
   },
 
   {
+    id: "horses-porters-and-parikrama",
+    title: "Horses, Porters and the Parikrama",
+    icon: "Footprints",
+    intro:
+      "How the horse and porter system works on the parikrama, and the one fact that should shape your decision before anything else, including whether to attempt the circuit at all.",
+    blocks: [
+      { type: "heading", text: "THE FACT THAT CHANGES DECISIONS" },
+      {
+        type: "callout",
+        tone: "critical",
+        title: "A WALKING STRETCH IS UNAVOIDABLE",
+        body: "Even if you book a horse for the parikrama, there is a stretch on the descent that every rider must walk on foot. This holds regardless of fitness, or of which horse or porter you have. If you are weighing whether to attempt the circuit at all, including with a healing injury such as a fracture, plan around this fact first: a horse does not remove the need to walk this stretch yourself. The exact distance and duration of this stretch are not yet confirmed for this route. Do not plan against a specific number; confirm the length of the stretch with your operator before you decide.",
+      },
+      { type: "heading", text: "TELL YOUR HORSEMAN TO STAY WITH YOUR GROUP" },
+      {
+        type: "callout",
+        tone: "warning",
+        title: "GIVE THIS INSTRUCTION BEFORE YOU SET OFF",
+        body: "One yatri in the July 2026 group spent an entire second day alone on the route because their horseman rode ahead at a pace of their own choosing, not the group's. Nobody tells you in advance that you need to give this instruction, so give it yourself, before you set off each day: tell your horseman you want to stay with your group.",
+      },
+      { type: "heading", text: "RATES" },
+      {
+        type: "prose",
+        body: "Current horse and porter rates, including the combo price and the open question on tipping, are covered in full in the Money and Costs reference article rather than repeated here. The one rule to know in advance: you cannot take a horse without also taking a porter. A horse-only booking is not offered.",
+      },
+      { type: "heading", text: "WHAT YOUR PORTER DOES" },
+      {
+        type: "prose",
+        body: "Porters carry your things and, on the descents, physically steady you as you walk. In practice, your porter also makes the route choice down: they judge in the moment what you can handle and choose the path accordingly, more than you choosing it yourself.",
+      },
+      { type: "heading", text: "PACING: DAY TWO IS HARDER THAN DAY ONE" },
+      {
+        type: "prose",
+        body: "Day one is the easier of the two days; day two is harder, and this is where pacing decisions matter most. Go slow and stop often on both days. You are covering about 12 km to reach where you sleep each night, so arriving at 6, 7 or 8 in the evening makes no practical difference. This day does not come around again, so there is no advantage to rushing it.",
+      },
+      { type: "heading", text: "WHAT IS PROVIDED EN ROUTE" },
+      {
+        type: "unordered-list",
+        items: [
+          "Food, water and public toilets exist along the route, but timing and quality are unreliable. Carry a margin rather than nothing.",
+          "Carry the bare minimum otherwise. There is no luggage handling, no charging, no showers and nowhere to store anything on the parikrama.",
+        ],
+      },
+      { type: "heading", text: "IF YOU CANNOT DO THE PARIKRAMA" },
+      {
+        type: "callout",
+        tone: "info",
+        title: "THE PARIKRAMA IS NOT THE WHOLE TRIP",
+        body: "If the mandatory descent above rules out the circuit for you, most of the yatra remains fully available without it: Ashtapad, Lake Mansarovar, Rakshas Tal, Darchen and Yamadwar are all reachable without walking the parikrama. Vehicles reach Yamadwar and no further. Hotels along the way have lifts and are clean and simple, and airports are flat. Dirapuk, the parikrama's overnight stop, has Indian-style squat toilets. Vehicle rescue from Dirapuk is possible: it happened on the 2026 trip.",
+      },
+      { type: "heading", text: "CONDUCT ON SACRED GROUND" },
+      {
+        type: "prose",
+        body: "This is a parikrama, a circumambulation, not a trek. Carry pee bags so you are not urinating on the mountain, and pack out everything you bring in. Leave no trace.",
+      },
+      {
+        type: "prose",
+        body: "Pilgrims performing full-body prostrations around the mountain are common on the route. Yatris in the July 2026 group noted that a full prostration circuit takes about four weeks, against the two or three days most yatris take on foot or horse. Give them room, keep a respectful distance, and be restrained with photography.",
+      },
+    ],
+  },
+
+  {
     id: "bag-transitions",
     title: "Bag Transitions - The 4-Bag System",
     icon: "Backpack",

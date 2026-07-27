@@ -1,6 +1,6 @@
 /**
  * ReferenceTab.
- * 9 reference articles: Medicines/Connectivity/Money/Bags/Customs/Acclim/Visa/Spiritual/FAQs.
+ * 10 reference articles: Medicines/Connectivity/Money/Horses/Bags/Customs/Acclim/Visa/Spiritual/FAQs.
  *
  * Anti-AI: 0 em-dashes, 0 en-dashes, 0 smart quotes, 0 emojis.
  * Icons via Material Symbols Outlined.
@@ -25,6 +25,7 @@ const ICON_MAP: Record<string, React.ReactNode> = {
   Smartphone: <Icon name="smartphone" size={20} />,
   Backpack: <Icon name="backpack" size={20} />,
   Wallet: <Icon name="payments" size={20} />,
+  Footprints: <Icon name="directions_walk" size={20} />,
   ShieldCheck: <Icon name="verified_user" size={20} />,
   Mountain: <Icon name="landscape" size={20} />,
   FileText: <Icon name="description" size={20} />,
