@@ -17,7 +17,6 @@ import {
 import type { RefArticle, RefBlock } from "../../lib/reference-data";
 import { REFERENCE_ARTICLES } from "../../lib/reference-data";
 import { DIAMOX_REGIME } from "../../lib/diamox-regime";
-import { getReferenceDate } from "../../lib/journey-state";
 
 // Map icon string names to Material Symbols Outlined names.
 const ICON_MAP: Record<string, React.ReactNode> = {
@@ -154,22 +153,20 @@ function BlockRenderer({ block }: { block: RefBlock }) {
       );
 
     case "diamox-calendar": {
-      const todayISO = (() => {
-        const d = getReferenceDate();
-        return (
-          d.getFullYear() +
-          '-' +
-          String(d.getMonth() + 1).padStart(2, '0') +
-          '-' +
-          String(d.getDate()).padStart(2, '0')
-        );
-      })();
+      // Renders phaseLabel offsets (T-9, T-1, D1 ... D15) as the primary
+      // column rather than absolute calendar dates, so the calendar reads
+      // for a yatri on any departure date. The today-row highlight this
+      // block used to carry is disabled rather than ported: it depended on
+      // matching the visitor's real-world clock against this one cohort's
+      // fixed 2026 dates, which cannot degrade into anything meaningful
+      // without a user-supplied departure date, and that is out of scope
+      // here. See docs/prepare-reference-update.md section 3.5 / decision 13.
       return (
         <div className="my-4 w-full overflow-x-auto">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-border bg-card">
-                {["Date", "Phase", "Use", "Dose", "mg", "Tabs"].map((h, i) => (
+                {["Phase", "Use", "Dose", "mg", "Tabs"].map((h, i) => (
                   <th
                     key={i}
                     className="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground whitespace-nowrap"
@@ -181,12 +178,7 @@ function BlockRenderer({ block }: { block: RefBlock }) {
             </thead>
             <tbody>
               {DIAMOX_REGIME.map((row, ri) => {
-                const isToday = row.dateISO === todayISO;
-                const rowClass = isToday
-                  ? 'ring-2 ring-sacred bg-background'
-                  : ri % 2 === 0
-                  ? 'bg-background'
-                  : 'bg-card';
+                const rowClass = ri % 2 === 0 ? 'bg-background' : 'bg-card';
                 const doseCopy =
                   row.schedule === 'twice-daily'
                     ? '2 twice daily'
@@ -195,15 +187,7 @@ function BlockRenderer({ block }: { block: RefBlock }) {
                     : String(row.doses) + ' ' + row.schedule;
                 return (
                   <tr key={ri} className={rowClass}>
-                    <td className="px-4 py-2 text-xs text-foreground align-top border-b border-border leading-relaxed whitespace-nowrap">
-                      {isToday && (
-                        <span className="mr-2 inline-block font-mono text-sacred text-[10px] uppercase tracking-widest border border-sacred px-1 py-0.5 leading-none">
-                          TODAY
-                        </span>
-                      )}
-                      {row.dayLabel}
-                    </td>
-                    <td className="px-4 py-2 text-xs text-foreground align-top border-b border-border leading-relaxed font-mono">
+                    <td className="px-4 py-2 text-xs text-foreground align-top border-b border-border leading-relaxed font-mono whitespace-nowrap">
                       {row.phaseLabel}
                     </td>
                     <td className="px-4 py-2 text-xs text-foreground align-top border-b border-border leading-relaxed">
@@ -223,7 +207,7 @@ function BlockRenderer({ block }: { block: RefBlock }) {
               })}
               <tr className="bg-card border-t-2 border-sacred">
                 <td
-                  colSpan={6}
+                  colSpan={5}
                   className="px-4 py-2 text-xs font-semibold text-sacred border-b border-border"
                 >
                   Total - 32 doses - 16 tabs (of 250 mg)

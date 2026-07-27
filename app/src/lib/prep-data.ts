@@ -44,7 +44,7 @@ export const CATEGORIES: Category[] = [
       {
         id: 'passport-valid',
         label: 'Passport valid 6+ months past return date',
-        blocking: 'Passport must be valid until at least January 2027. Renew immediately.',
+        blocking: 'Passport must be valid at least 6 months past your return date. Renew immediately.',
         defaultStatus: 'action-needed',
       },
       {
@@ -74,14 +74,14 @@ export const CATEGORIES: Category[] = [
     items: [
       {
         id: 'flights-ktm-out',
-        label: 'Outbound flight to Kathmandu booked (arrive by 07 Jul)',
-        blocking: 'You must land in Kathmandu by evening on 07 Jul. Book immediately.',
+        label: 'Outbound flight to Kathmandu booked (arrive by the day before Day 1)',
+        blocking: 'You must land in Kathmandu by evening the day before Day 1. Book immediately.',
         defaultStatus: 'action-needed',
       },
       {
         id: 'flights-ktm-return',
-        label: 'Return flight from Kathmandu booked (depart 19 Jul or later)',
-        blocking: 'Return must depart no earlier than 19 Jul. Book with buffer for delays.',
+        label: 'Return flight from Kathmandu booked (depart on or after the final day)',
+        blocking: 'Return must depart no earlier than the final day of the itinerary (Day 13). Book with buffer for delays.',
         defaultStatus: 'action-needed',
       },
       {
