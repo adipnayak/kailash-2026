@@ -76,6 +76,78 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
           ["Unived Salt Capsules", "Electrolyte replacement during sweat-heavy days", "Days 5-10", "Especially helpful on trek days."],
         ],
       },
+      { type: "heading", text: "HYDRATION - WHY YOU WILL UNDER-DRINK WITHOUT NOTICING" },
+      {
+        type: "prose",
+        body: "At altitude you lose water mainly through respiration, not sweat. Cold, dry mountain air pulls moisture out of every breath you exhale, and the drier and faster your breathing, including the raised respiratory rate that is part of how Diamox works, the more water leaves this way.",
+      },
+      {
+        type: "prose",
+        body: "The cues that normally tell you to drink, thirst, heat and visible sweat, are built for a hot, sweaty environment. They do not fire reliably in a cold, dry, high one. You can be genuinely behind on fluids while feeling fine, because the warning system itself is the wrong one for this environment.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        title: "DRINK ON A SCHEDULE, NOT ON A CUE",
+        body: "Do not wait to feel thirsty. Set yourself a personal drinking schedule for the day and hold to it regardless of whether you feel like drinking. This is exactly why the ORS row in the master list above is marked \"even when not thirsty\": that instruction is not caution for its own sake, it is compensating for a thirst signal that will not fire when you need it to.",
+      },
+      {
+        type: "prose",
+        body: "The 2026 group's own experience traces back to this mechanism. Yatris reported nosebleeds, which dry nasal passages and low humidity make more likely when the body is also short on fluids, and much of the exhaustion reported through the trip is consistent with a fluid deficit that built up quietly over several days rather than any single bad day. Treat the schedule, not how you feel, as the instruction to follow.",
+      },
+      { type: "heading", text: "SYMPTOM-FIRST INDEX - WHAT TO CARRY AND WHEN IT STOPS BEING NORMAL" },
+      {
+        type: "prose",
+        body: "The master list above is organised by medicine. If you have a nosebleed at 4,900 m, you should not have to scan a twelve-row table to find out what helps. This index is organised by symptom instead, covering what it is, what to carry for it, and when it stops being ordinary and becomes something to act on.",
+      },
+      {
+        type: "table",
+        headers: ["SYMPTOM", "WHAT IT IS", "WHAT TO CARRY", "WHEN IT STOPS BEING NORMAL"],
+        rows: [
+          [
+            "Nosebleed",
+            "Common at altitude. Dry air irritates the blood vessels lining the nose. It is a dryness problem, not a distinct illness.",
+            "Ayr Saline Nasal Gel, already in the master list above. Apply it morning and evening from day 3 as prevention, not only after a nosebleed starts. Carry tissues.",
+            "Bleeding that does not stop with steady pressure and leaning forward, is unusually heavy, or keeps recurring. That warrants medical attention rather than more gel.",
+          ],
+          [
+            "Headache",
+            "The most common early altitude symptom. On its own, a mild headache is part of ordinary acclimatization.",
+            "Ibuprofen, already in the master list above. Stay on your hydration schedule (see above), since under-hydration makes an altitude headache worse.",
+            "Headache severity and escalation are already defined in the Acclimatization Rules article's AMS Symptom Escalation Flow. That table is the authoritative escalation path for headache. Refer to it rather than judging severity here.",
+          ],
+          [
+            "Nausea",
+            "Common in the first day or two at a new altitude, and also a known Diamox side effect (see the side effects table above). Usually mild and settles with food and time.",
+            "Antacid, already in the master list above, if it feels more like acidity. Take Diamox with food if the nausea is drug-related.",
+            "Vomiting, especially alongside a headache that will not clear or any loss of coordination, is part of the Moderate AMS pattern in the Acclimatization Rules article's AMS Symptom Escalation Flow. Follow that table rather than treating vomiting as a standalone stomach issue.",
+          ],
+          [
+            "Cough",
+            "A mild dry cough from cold, dry air is common on its own and not automatically a red flag.",
+            "Yogi Kanthika or Herbal Amritdhara, already in the master list above, for throat comfort. A buff or scarf over the mouth and nose helps warm and humidify the air you breathe.",
+            "Cough is one of the defined HAPE markers in the Acclimatization Rules article's AMS Symptom Escalation Flow, specifically alongside severe breathlessness at rest. That table, not this one, is the authoritative line between a dry-air cough and an emergency. Refer to it rather than judging your own cough here.",
+          ],
+          [
+            "Sleeplessness",
+            "Common at altitude on its own, and yatris in the 2026 group also reported it taking longer to fall asleep on Diamox (see the sleep observation above), plausibly linked to two of its documented side effects, tingling and more frequent urination.",
+            "Nothing altitude-specific beyond what is already in the master list. Discuss any sleep aid with your prescribing doctor given the drug interactions covered above.",
+            "Sleeplessness alone is not an escalation trigger in the Acclimatization Rules article's AMS Symptom Escalation Flow. Escalate only if it appears together with the symptoms that table defines, not for poor sleep by itself.",
+          ],
+          [
+            "Swelling",
+            "Mild swelling of the hands, feet or face can occur at altitude. It is a separate, usually minor process from the cerebral and pulmonary edema in HACE and HAPE, despite the similar name.",
+            "Nothing altitude-specific beyond staying on your hydration schedule (see above) and keeping rings and footwear loose enough to remove if needed.",
+            "Swelling on its own is not a HACE or HAPE marker. If it appears together with confusion, severe breathlessness at rest, or the other markers in the Acclimatization Rules article's AMS Symptom Escalation Flow, treat it under that table, not as a swelling issue on its own.",
+          ],
+        ],
+      },
+      {
+        type: "callout",
+        tone: "critical",
+        title: "THIS INDEX DOES NOT REPLACE THE ACCLIMATIZATION ARTICLE",
+        body: "For headache and cough specifically, and for any combination of symptoms with confusion or severe breathlessness at rest, follow the AMS Symptom Escalation Flow in the Acclimatization Rules article. It is the single authoritative escalation path on this site, and nothing in this index overrides it.",
+      },
       { type: "heading", text: "DIAMOX (ACETAZOLAMIDE) PROTOCOL" },
       {
         type: "table",
