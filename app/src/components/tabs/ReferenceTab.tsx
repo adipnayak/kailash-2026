@@ -1,6 +1,6 @@
 /**
  * ReferenceTab.
- * 10 reference articles: Medicines/Connectivity/Money/Horses/Bags/Customs/Acclim/Visa/Spiritual/FAQs.
+ * 11 reference articles: Medicines/Connectivity/Money/Horses/Bags/Customs/Acclim/Visa/Spiritual/FAQs/ComingHome.
  *
  * Anti-AI: 0 em-dashes, 0 en-dashes, 0 smart quotes, 0 emojis.
  * Icons via Material Symbols Outlined.
@@ -31,6 +31,7 @@ const ICON_MAP: Record<string, React.ReactNode> = {
   FileText: <Icon name="description" size={20} />,
   Heart: <Icon name="favorite" size={20} />,
   HelpCircle: <Icon name="help" size={20} />,
+  Home: <Icon name="home" size={20} />,
 };
 
 function CalloutBlock({ block }: { block: Extract<RefBlock, { type: "callout" }> }) {

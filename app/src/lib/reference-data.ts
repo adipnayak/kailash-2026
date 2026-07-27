@@ -938,4 +938,58 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
       },
     ],
   },
+
+  {
+    id: "coming-home",
+    title: "Coming Home",
+    icon: "Home",
+    intro:
+      "What several yatris in the July 2026 group experienced only after they got home, not during the trip. Nothing on this site covered it before, and it was the most consistent thread in the post-trip debrief: five or six people raised it independently within the first ten minutes.",
+    blocks: [
+      { type: "heading", text: "FATIGUE THAT ARRIVES LATE" },
+      {
+        type: "prose",
+        body: "Fatigue tends to land roughly a week after you get back, not during the trip itself. Several yatris in the July 2026 group described being on a high throughout the yatra, and then crashing once they were home. If you feel fine through the trip and low a week later, that is a reported pattern, not a sign that something is wrong.",
+      },
+      { type: "heading", text: "BREATHLESSNESS CAN SHOW UP AFTER YOU RETURN" },
+      {
+        type: "prose",
+        body: "Breathlessness can appear after return rather than at altitude itself. One yatri in the group had no trouble at all on the mountain and found themselves breathless back at low altitude, after coming home. If breathlessness after return does not settle within a few days, is getting worse rather than better, or comes with chest pain, see a doctor.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        title: "THIS IS COMMON, AND IT PASSES",
+        body: "Sleeping for days. Not wanting to leave the house. Not wanting to speak to anyone. Yatris in the July 2026 group described this too, and several found it disorienting until they learned others in the group had gone through the same thing. This is common, and it passes.",
+      },
+      { type: "heading", text: "A LIKELY MECHANISM" },
+      {
+        type: "prose",
+        body: "No single yatri would have seen this pattern on their own, because each of them only lived one part of it. Put the accounts of five or six people together and a likely explanation emerges: altitude itself impairs sleep, Diamox (acetazolamide) disturbs it further for some people, and a hotel change most nights compounds both. The resulting sleep debt is a plausible explanation both for the practice, such as meditation, journaling and satsang, that people planned and then could not sustain during the trip, and for the delayed crash after they got home.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        title: "AN EXPLANATION, NOT A DIAGNOSIS",
+        body: "This is offered as a likely explanation for a pattern several people reported, not as a diagnosis of any individual's symptoms. If something you are experiencing does not fit this pattern, or does not settle, see a doctor rather than assuming it is explained by the above.",
+      },
+      { type: "heading", text: "CONTINUING DIAMOX AFTER YOU ARE HOME" },
+      {
+        type: "callout",
+        tone: "warning",
+        title: "A CLINICIAN DECISION, NOT A RULE",
+        body: "Whether to continue acetazolamide after you descend, and for how long, is a decision for your own clinician, not a fixed rule to follow from this site. Duration is normally tied to your ascent profile and time at altitude, and acetazolamide carries no taper requirement. See the Medicines and Diamox Protocol article for the full picture. An earlier version of this project got this wrong: it published one yatri's own prescription as general guidance. That has since been corrected, and no fixed buffer or day count is restated here.",
+      },
+      { type: "heading", text: "WHAT CARRIES FORWARD" },
+      {
+        type: "prose",
+        body: "What you take from the yatra is what makes it permanent rather than temporary. The group's own guide framed it plainly: the difference between a temporary experience and a lasting one is what you do with it afterward, and groups drift apart within months without deliberate effort. That effort is a personal decision, not something the trip itself provides.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        body: "This article describes what people in one group experienced. It is not medical advice. If a symptom is severe, is getting worse, or does not settle, see a doctor.",
+      },
+    ],
+  },
 ];
