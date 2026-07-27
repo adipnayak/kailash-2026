@@ -658,7 +658,7 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
           ["General travel photos", "Fine"],
           ["Religious imagery of Lord Shiva, Hindu deities, non-political Buddhist imagery", "Fine. The yatra is religious. This is expected."],
           ["Maps.me Tibet (Chinese cartography)", "Fine"],
-          ["YPO operator brief and branded materials", "Fine. Proves you are on an organised trip."],
+          ["Operator brief and branded materials", "Fine. Proves you are on an organised trip."],
         ],
       },
       { type: "heading", text: "CCC CERTIFICATION CHECK (POWER BANKS AND ELECTRONICS)" },
@@ -706,7 +706,7 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
       },
       {
         type: "prose",
-        body: "The YPO itinerary builds this in (Day 3 to 4 Lhasa rest, Day 5 to 6 Mansarovar rest, Day 7 Dirapuk pre-pass), but the yatri must understand the principle to interpret their own symptoms correctly.",
+        body: "This reference itinerary builds this in (Day 3 to 4 Lhasa rest, Day 5 to 6 Mansarovar rest, Day 7 Dirapuk pre-pass), but the yatri must understand the principle to interpret their own symptoms correctly.",
       },
       { type: "heading", text: "AMS SYMPTOM ESCALATION FLOW" },
       {
@@ -756,7 +756,7 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
         type: "table",
         headers: ["WHEN", "STEP", "OWNER", "RISK IF DELAYED"],
         rows: [
-          ["T-30 to T-25", "Operator emails passport-courier instructions", "YPO", "Low. Normal lead time."],
+          ["T-30 to T-25", "Operator emails passport-courier instructions", "Operator", "Low. Normal lead time."],
           ["T-25 to T-22", "Yatri couriers passport to Delhi visa agent with signature-on-delivery", "Yatri", "Critical. Late dispatch = late visa = missed trip."],
           ["T-22 to T-21", "Passport arrives at the visa agent", "Courier", "Track AWB. Escalate if delivery missed."],
           ["T-21 to T-15", "Chinese embassy in Delhi processes Group Visa", "Embassy via agent", "Operator handles. Yatri waits."],
@@ -782,7 +782,7 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
         type: "table",
         headers: ["OWNER", "ITEMS"],
         rows: [
-          ["Operator (YPO)", "Group permit application, embassy liaison, group visa stamping, NOC visit on Day 2, permit copies for Tibet border crossing."],
+          ["Operator", "Group permit application, embassy liaison, group visa stamping, NOC visit on Day 2, permit copies for Tibet border crossing."],
           ["Yatri", "Passport courier to visa agent, return courier tracking, escalation if delayed, backup photocopies plus insurance docs ready."],
           ["Visa agent (operator partner)", "Embassy submission, stamping, return courier dispatch, same-day status updates to operator."],
         ],
