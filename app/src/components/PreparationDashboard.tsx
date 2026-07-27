@@ -445,7 +445,10 @@ export function PreparationDashboard() {
           {journey.phase === 'after' && (
             <div className="mb-6 border-l-4 border-border bg-card px-4 py-3">
               <p className="text-sm text-muted-foreground leading-snug">
-                Your packing record for the trip.
+                This is the packing and readiness checklist for a 13-day Kailash parikrama.
+                Tick items as you work through them; progress lives only on this device and
+                picks up where you left off. Items marked Suggested are worth considering,
+                not requirements for every yatri.
               </p>
             </div>
           )}
@@ -522,6 +525,25 @@ export function PreparationDashboard() {
               );
             })}
           </ol>
+        </div>
+
+        {/* Provided-kit awareness block (PRD 3.6 / issue #239). Deliberately
+            NOT a CategoryCard: no ids, no items, no entry in statusMap, and
+            never touched by categoryCompletion / overallPct. A left-border
+            callout in prose, not tickable rows, so it cannot be read as a
+            checklist requirement or counted toward readiness. Placed above
+            every category card, including Packing, so it is seen before
+            anyone starts ticking things off. */}
+        <div className="mt-6 border-l-4 border-sacred bg-card px-4 py-4">
+          <p className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-sacred">
+            <Icon name="inventory_2" size={14} />
+            Confirm with your operator
+          </p>
+          <p className="text-sm text-foreground leading-relaxed">
+            Operators commonly provide a duffle bag, backpack, side bag, warm cap and puffer
+            jacket as part of the trip package. What is actually included varies, so check the
+            exact list with your own operator before you buy or pack these five items yourself.
+          </p>
         </div>
 
         {/* Category cards stacked vertically (one per row). Side-by-side
