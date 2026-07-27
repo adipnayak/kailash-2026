@@ -2,10 +2,15 @@
  * ConnectivityRibbon.
  * 13-day strip showing connectivity status with phase-aware headlines.
  *
+ * Corrected connectivity model (2026 group observation, not a guarantee):
+ * international roaming on a home carrier held throughout, including the
+ * Parikrama. A local Chinese SIM or hotel WiFi is behind the Great Firewall
+ * and needs a VPN. No day in the data is a total blackout.
+ *
  * Phase logic:
- *   before - red cluster (D7-D9) anchored, headline "They will be offline for ~3 days mid-trip"
- *   during - today highlighted, headline "Today: Limited" / "Today: Offline" / "Today: Reachable"
- *   after  - static look-back, headline "3 offline days completed"
+ *   before - headline states the roaming outcome and the VPN scope
+ *   during - today highlighted, headline "Today: <status label>"
+ *   after  - static look-back, headline restates the roaming outcome in past tense
  *
  * Anti-AI: zero em-dashes, en-dashes, smart quotes, or emojis.
  */
@@ -29,7 +34,7 @@ const STATUS_DOT: Record<ConnStatus, { bg: string; border: string; label: string
 // Headline helpers
 // ---------------------------------------------------------------------------
 function beforeHeadline(): string {
-  return 'They will be offline for ~3 days mid-trip (D7-D9)';
+  return 'Roaming on a home carrier held throughout for our 2026 group, including the Parikrama. Local SIM or hotel WiFi need a VPN. Test your own carrier before you rely on it.';
 }
 
 function duringHeadline(status: ConnStatus): string {
@@ -38,7 +43,7 @@ function duringHeadline(status: ConnStatus): string {
 }
 
 function afterHeadline(): string {
-  return '3 offline days completed';
+  return 'Roaming held throughout for our 2026 group, including the Parikrama. Local SIM or hotel WiFi needed a VPN.';
 }
 
 // ---------------------------------------------------------------------------
@@ -190,15 +195,18 @@ export function ConnectivityRibbon() {
             ))}
           </div>
 
-          {/* GFW callout: visible when any day has GFW note */}
+          {/* GFW callout: scoped by connection type, not a blanket VPN warning */}
           <span className="font-sans text-xs text-muted-foreground">
-            D4-D10: some apps blocked in Tibet. VPN app needed for WhatsApp.
+            D4-D10: roaming held for our 2026 group. Local SIM or hotel WiFi need a VPN.
           </span>
 
-          {/* Sherpa sat-phone note: shown in before + during offline phase */}
+          {/* Emergency-comms note: logic unchanged (decision 9 is string/enum only).
+              No day in the data is 'offline' anymore, so this note now only
+              surfaces in the before phase, which is the intended behaviour
+              since no day promises reliable service either. */}
           {(phase === 'before' || (phase === 'during' && connectivity_today === 'offline')) && (
             <span className="font-sans text-xs text-muted-foreground">
-              Sherpa sat phone is the emergency fallback when offline.
+              Operator carries a sat phone for genuine emergencies only.
             </span>
           )}
         </div>

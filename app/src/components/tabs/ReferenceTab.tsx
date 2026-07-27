@@ -1,6 +1,6 @@
 /**
  * ReferenceTab.
- * 10 reference articles: Medicines/Connectivity/Apps/Money/Bags/Customs/Acclim/Visa/Spiritual/FAQs.
+ * 9 reference articles: Medicines/Connectivity/Money/Bags/Customs/Acclim/Visa/Spiritual/FAQs.
  *
  * Anti-AI: 0 em-dashes, 0 en-dashes, 0 smart quotes, 0 emojis.
  * Icons via Material Symbols Outlined.

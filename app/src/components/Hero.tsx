@@ -354,14 +354,16 @@ function BeforeBento({ state, onTab }: { state: JourneyState; onTab: (t: Tab) =>
       {/* Row 4: Stat 5 + Stat 6 (bottom row, small cards)                   */}
       {/* ------------------------------------------------------------------ */}
 
-      {/* Stat 5: Offline */}
+      {/* Stat 5: Intermittent signal. Roaming on a home carrier held for our
+          2026 group through this window, including the Parikrama. Observed,
+          not a guarantee. Local SIM or hotel WiFi need a VPN. */}
       <BentoGridItem>
         <StatTile
-          value="3"
+          value="7"
           unit="days"
-          label="OFFLINE"
-          sublabel="Parikrama - Days 7, 8, 9"
-          icon={<Icon name="wifi_off" size={20} />}
+          label="INTERMITTENT SIGNAL"
+          sublabel="D4-D10. Roaming held for our 2026 group."
+          icon={<Icon name="wifi_tethering" size={20} />}
         />
       </BentoGridItem>
 
@@ -528,13 +530,16 @@ function DuringBento({ state, onTab }: { state: JourneyState; onTab: (t: Tab) =>
         />
       </BentoGridItem>
 
+      {/* Intermittent signal. Roaming on a home carrier held for our 2026
+          group through this window, including the Parikrama. Observed,
+          not a guarantee. Local SIM or hotel WiFi need a VPN. */}
       <BentoGridItem>
         <StatTile
-          value="3"
+          value="7"
           unit="days"
-          label="OFFLINE"
-          sublabel="Parikrama - Days 7, 8, 9"
-          icon={<Icon name="wifi_off" size={20} />}
+          label="INTERMITTENT SIGNAL"
+          sublabel="D4-D10. Roaming held for our 2026 group."
+          icon={<Icon name="wifi_tethering" size={20} />}
         />
       </BentoGridItem>
     </BentoGrid>
@@ -639,13 +644,16 @@ function AfterBento({ state: _state, onTab }: { state: JourneyState; onTab: (t: 
         />
       </BentoGridItem>
 
+      {/* Intermittent signal. Roaming on a home carrier held for our 2026
+          group throughout, including the Parikrama. Observed, not a
+          guarantee. Local SIM or hotel WiFi needed a VPN. */}
       <BentoGridItem>
         <StatTile
-          value="3"
+          value="7"
           unit="days"
-          label="OFFLINE SURVIVED"
-          sublabel="Parikrama blackout"
-          icon={<Icon name="wifi_off" size={20} />}
+          label="INTERMITTENT SIGNAL"
+          sublabel="Roaming held for our 2026 group throughout"
+          icon={<Icon name="wifi_tethering" size={20} />}
         />
       </BentoGridItem>
     </BentoGrid>
