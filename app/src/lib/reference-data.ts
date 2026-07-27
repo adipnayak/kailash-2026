@@ -35,7 +35,7 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
         type: "table",
         headers: ["WHAT", "WHY", "WHEN", "NOTES"],
         rows: [
-          ["Diamox", "Altitude prevention", "T-3 onwards", "Sulfa allergy check FIRST."],
+          ["Diamox", "Altitude prevention", "T-3 onwards", "Sulfa cross-reactivity not established. Severe drug allergy history warrants clinician review."],
           ["Ibuprofen", "Pain, NSAID", "As needed at altitude", "Hydrate. Check renal load."],
           ["ORS", "Dehydration", "Daily Days 5 to 10", "Even when not thirsty."],
           ["Imodium", "Stomach upset", "Tent-toilet leg backup", "Days 7 to 8 risk window."],
@@ -57,10 +57,10 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
           ["What is it", "Carbonic anhydrase inhibitor. Increases respiratory drive at altitude. Speeds acclimatization.", "Confirm at doctor consult."],
           ["When to start", "T-3 to T-2 before arriving at the first high-altitude location.", "Doctor-led decision."],
           ["Standard dose (prophylaxis)", "125 mg twice daily for most adults. 250 mg twice daily if higher risk.", "Doctor sets per yatri."],
-          ["Duration", "Continue twice daily through your return-home day. Add a 1 to 2 day post-descent buffer. Do not stop abruptly. See the regime calendar below for exact dates.", "Doctor confirms exact dose, end date, and taper."],
+          ["Duration", "Normally tied to your ascent profile and time at altitude; your doctor sets the end date. One yatri's own clinician had them continue twice daily through their return-home day plus a 1 to 2 day buffer, shown as an example in the regime calendar below.", "Doctor confirms exact dose and end date."],
           ["Taper", "Most protocols do not require a taper at this dose.", "Doctor confirms."],
-          ["Sulfa allergy check", "Diamox IS a sulfonamide. Contraindicated if sulfa-allergic.", "CRITICAL pre-Rx check."],
-          ["Sulfa allergy alternative", "Ginkgo Biloba (less effective but viable).", "Doctor confirms alternative dose."],
+          ["Sulfa allergy check", "Acetazolamide is a non-antibiotic sulfonamide. Cross-reactivity with sulfonamide antibiotics is not established.", "A history of severe drug allergy still warrants clinician review before starting."],
+          ["Alternative to Diamox", "Ginkgo Biloba (less effective but viable), if your doctor chooses not to prescribe Diamox for any reason.", "Doctor confirms alternative dose."],
           ["Pregnancy or breastfeeding", "Discuss with doctor.", "Doctor confirms."],
         ],
       },
@@ -91,18 +91,18 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
       {
         type: "callout",
         tone: "info",
-        body: "Canonical regime for the Mumbai cohort (28 Jun to 21 Jul). If your return-home is later than 19 Jul (Dubai, Mauritius, New York cohorts), continue twice daily through YOUR return-home day plus 1 to 2 day buffer. Your doctor confirms exact dose and timing for your medical profile.",
+        body: "Example regime for the Mumbai cohort (28 Jun to 21 Jul), shown as one worked example, not a protocol for every yatri. Your doctor sets your own start date, dose, and end date for your ascent profile and time at altitude.",
       },
       { type: "diamox-calendar" },
-      { type: "heading", text: "WHY WE DO NOT STOP ABRUPTLY" },
+      { type: "heading", text: "ABOUT THE POST-DESCENT DATES" },
       {
         type: "prose",
-        body: "After Diamox prophylaxis, do not stop abruptly. Continue twice daily for 1 to 2 days after you reach your final return-home destination, so the body's compensatory respiratory drive (increased ventilation that the drug induced) tapers smoothly as the drug clears. Diamox elimination half-life is roughly 4 to 9 hours; full physiological reset takes about 24 to 48 hours. The buffer also provides safety margin against unexpected re-ascent (delayed flight, missed connection, layover at altitude). For most adults at 125 mg twice daily, no formal taper is needed; the 1 to 2 day continuation IS the taper.",
+        body: "The two dates after return in the calendar above (20 and 21 Jul) were one yatri's own clinician's prescription: continue twice daily for a short buffer after reaching home rather than stopping the same day. Acetazolamide does not carry a taper requirement; that concern belongs to dexamethasone, a different drug. Whether and how long to continue after descent is normally tied to your ascent profile and time at altitude, and is set by your own doctor.",
       },
       {
         type: "callout",
-        tone: "warning",
-        body: "If you have onward travel from Mumbai (Dubai, Mauritius, New York, etc.), continue twice daily through your return-home day plus 1 to 2 day buffer. Your buffer dates shift later than 20 to 21 Jul. Your doctor confirms.",
+        tone: "info",
+        body: "If you have onward travel after the parikrama, your own doctor decides whether and how long to continue Diamox for your itinerary and medical profile. There is no fixed buffer that applies to every yatri's return schedule.",
       },
       { type: "heading", text: "DIAMOX COMMON SIDE EFFECTS" },
       {
@@ -151,7 +151,7 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
       {
         type: "ordered-list",
         items: [
-          "Am I sulfa-allergic? If unknown, request a skin test or alternative drug.",
+          "Do I have any history of severe drug allergy that you should review before prescribing Diamox?",
           "What dose of Diamox do you recommend for my body weight and medical history?",
           "Should I take it prophylactically from T-3, or only if symptoms appear?",
           "Are there any drugs or supplements in my current stack that interact with Diamox?",
@@ -160,7 +160,7 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
           "What is the escalation protocol if I develop severe paresthesias, rash, or breathing difficulty?",
           "Do I need a glucose-monitoring plan given Diamox metabolic effects?",
           "Should I update any of my chronic medications (dose or timing) for the trip duration?",
-          "If I have a sulfa allergy, what is the safe alternative (Ginkgo Biloba dose and duration)?",
+          "If you have any reason to avoid Diamox for me, what is the alternative (Ginkgo Biloba dose and duration)?",
         ],
       },
       {
