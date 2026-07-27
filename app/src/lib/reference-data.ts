@@ -560,25 +560,25 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
         headers: ["#", "BAG", "SOURCE", "ROLE"],
         rows: [
           ["1", "Main suitcase or duffel 50 to 70 L", "Yatri brings from home", "Checked baggage home to KTM and KTM to Lhasa. Stays in Lhasa hotel storage Days 5 to 10."],
-          ["2", "YPO orange duffle ~50 L", "YPO distributes Day 2", "Trek-leg primary. Porters carry on Parikrama Days 7 to 10."],
+          ["2", "Trek duffle ~50 L", "Operator distributes Day 2", "Trek-leg primary. Porters carry on Parikrama Days 7 to 10."],
           ["3", "Personal Parikrama daypack 20 to 25 L with hip-belt", "Yatri brings (new purchase)", "Always with the yatri Day 1 onward. Carries everything irreplaceable."],
-          ["4", "YPO orange daypack + sidebag", "YPO distributes Day 2", "Spare or backup."],
+          ["4", "Spare daypack + sidebag", "Operator distributes Day 2", "Spare or backup."],
         ],
       },
       { type: "heading", text: "WHAT STAYS WHERE (10 PHASES)" },
       {
         type: "table",
-        headers: ["PHASE", "MAIN SUITCASE", "YPO DUFFLE", "PERSONAL DAYPACK"],
+        headers: ["PHASE", "MAIN SUITCASE", "OPERATOR DUFFLE", "PERSONAL DAYPACK"],
         rows: [
-          ["Days 1, 2 (KTM)", "Marriott KTM room", "Not yet distributed (Day 2 PM)", "With yatri"],
+          ["Days 1, 2 (KTM)", "Kathmandu hotel room", "Not yet distributed (Day 2 PM)", "With yatri"],
           ["Day 3 (KTM to Lhasa)", "Checked on flight", "Loading begins evening", "Cabin"],
-          ["Days 3, 4 (Lhasa)", "St Regis room", "Loading complete by Day 4 evening", "With yatri (sightseeing)"],
-          ["Day 5 (Lhasa to Mansarovar) THE HANDOFF", "Stays in St Regis Lhasa storage (next 5 nights)", "Travels with group", "Cabin baggage on the flight"],
+          ["Days 3, 4 (Lhasa)", "Lhasa hotel room", "Loading complete by Day 4 evening", "With yatri (sightseeing)"],
+          ["Day 5 (Lhasa to Mansarovar) THE HANDOFF", "Stays in Lhasa hotel storage (next 5 nights)", "Travels with group", "Cabin baggage on the flight"],
           ["Days 5, 6 (Mansarovar)", "Lhasa", "At hotel", "With yatri"],
           ["Days 7, 8, 9 (Parikrama)", "Lhasa", "Porters carry. Meets at each tent or hotel.", "Always with yatri. 4 to 6 kg target. The critical bag."],
-          ["Day 10 (Darchen to Lhasa) THE REUNION", "Back in hand at St Regis", "Travels with group", "With yatri"],
+          ["Day 10 (Darchen to Lhasa) THE REUNION", "Back in hand at Lhasa hotel", "Travels with group", "With yatri"],
           ["Day 11 (Lhasa to KTM)", "Checked on flight", "Lighter load", "Cabin"],
-          ["Days 11, 12, 13 (KTM return)", "Marriott KTM room", "With group", "With yatri"],
+          ["Days 11, 12, 13 (KTM return)", "Kathmandu hotel room", "With group", "With yatri"],
         ],
       },
       { type: "heading", text: "5 CRITICAL BAG RULES" },
@@ -592,22 +592,29 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
           "The handoff moment (Day 5 morning): confirm with the Lhasa hotel front desk. Get a printed claim ticket. Photograph it. Keep it in the daypack documents pouch.",
         ],
       },
+      { type: "heading", text: "PARIKRAMA MINIMUM" },
+      {
+        type: "callout",
+        tone: "info",
+        title: "PACK LIGHT, WITH A MARGIN",
+        body: "Carry the bare minimum on the parikrama, but build in a margin rather than packing to the exact minimum. Facilities exist along the route but are unreliable, so a margin covers the gap rather than a spare kilo of things you will not use. Food, water and public toilets exist along the route, but timing and quality are unreliable. What does not exist: luggage handling, charging, showers, or anywhere to store what you brought. See the Horses, Porters and the Parikrama reference article for the full detail on what is and is not available en route.",
+      },
       { type: "heading", text: "AIRLINE WEIGHT ALLOWANCES" },
       {
         type: "callout",
         tone: "warning",
-        body: "Numbers below are typical for these routes. Verify with YPO before packing day. The LXA-Purang leg is the binding constraint for Days 5-10 packing.",
+        body: "Numbers below are typical for these routes. Verify with your operator before packing day. The LXA-Purang leg is the binding constraint for Days 5-10 packing.",
       },
       {
         type: "table",
-        headers: ["Leg", "Flight", "Check (kg)", "Cabin (kg)", "Notes"],
+        headers: ["Leg", "Carrier", "Check (kg)", "Cabin (kg)", "Notes"],
         rows: [
-          ["BOM -> KTM (Day 1)", "IndiGo 6E-1157", "30", "7", "Standard international economy"],
-          ["KTM -> LXA (Day 3)", "Air China / Tibet Airlines", "20", "5 to 7", "High-altitude route, lower limits common"],
-          ["LXA -> Purang (Day 5)", "Tibet Airlines small aircraft", "10 to 20", "5", "Small plane, strict limits, LiPo over 100 Wh restricted, no drones"],
-          ["Purang -> LXA (Day 10)", "Tibet Airlines small aircraft", "10 to 20", "5", "Same as Day 5"],
-          ["LXA -> KTM (Day 11)", "Air China / Tibet Airlines", "20", "5 to 7", "Same as Day 3 reverse"],
-          ["KTM -> BOM (Day 13)", "Nepal Airlines RA-201", "30", "7", "Standard international economy"],
+          ["BOM -> KTM (Day 1)", "Confirm with operator", "30", "7", "Standard international economy"],
+          ["KTM -> LXA (Day 3)", "Confirm with operator", "20", "5 to 7", "High-altitude route, lower limits common"],
+          ["LXA -> Purang (Day 5)", "Confirm with operator", "10 to 20", "5", "Small plane, strict limits, LiPo over 100 Wh restricted, no drones"],
+          ["Purang -> LXA (Day 10)", "Confirm with operator", "10 to 20", "5", "Same as Day 5"],
+          ["LXA -> KTM (Day 11)", "Confirm with operator", "20", "5 to 7", "Same as Day 3 reverse"],
+          ["KTM -> BOM (Day 13)", "Confirm with operator", "30", "7", "Standard international economy"],
         ],
       },
     ],
@@ -791,10 +798,11 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
 
   {
     id: "pre-trip-spiritual-practices",
-    title: "Pre-Trip Spiritual Practices (Optional)",
+    title: "Spiritual Practices Before and During the Yatra (Optional)",
     icon: "Heart",
-    intro: "These are presented as optional practices, not requirements. The yatra is open to yatris across the spiritual spectrum.",
+    intro: "These are presented as optional practices, not requirements. The yatra is open to yatris across the spiritual spectrum. What you plan before departure and what actually happens once the trip is underway often diverge, so this article covers both: what to prepare beforehand, and what tends to actually survive once you are on the move.",
     blocks: [
+      { type: "heading", text: "BEFORE DEPARTURE" },
       {
         type: "table",
         headers: ["PRACTICE", "WHEN", "WHAT"],
@@ -806,6 +814,33 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
           ["Closing the home (optional)", "T-1", "Some yatris light a lamp at home before leaving. Per family tradition."],
         ],
       },
+      { type: "heading", text: "THE PLAN WILL NOT SURVIVE CONTACT WITH THE TRIP" },
+      {
+        type: "callout",
+        tone: "info",
+        title: "SET THIS EXPECTATION NOW",
+        body: "Almost everyone in the July 2026 group had planned to keep up meditation, satsang or journaling once the trip started. Almost nobody managed it. The group named the same three causes: a hotel change most nights, near-constant movement, and low oxygen. One yatri put their own execution of their plan at \"not more than 40 percent.\" Go in expecting the plan to slip rather than treating a slip as personal failure.",
+      },
+      { type: "heading", text: "WHAT ACTUALLY SURVIVES" },
+      {
+        type: "prose",
+        body: "Two things held up across the group where the rest did not: downloaded mantra or bhajan audio, and anulom vilom (alternate-nostril breathing). Both share one property that the practices above do not. They work while you are moving, in a vehicle, on the trail, in a transit queue, rather than needing stillness and privacy that a hotel-change-every-night schedule rarely offers. That is the reason they survived, not anything special about the practices themselves.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        title: "ANULOM VILOM: A GROUNDING AND BREATHING PRACTICE, NOTHING MORE",
+        body: "Present and use anulom vilom purely as a grounding and breathing practice. It carries no oxygen claim, no saturation claim and no clinical claim of any kind, and it has no bearing on descent or medication decisions. If you are managing symptoms at altitude, follow your acclimatisation plan and your clinician's guidance, not a breathing exercise. See the Acclimatisation Rules reference article for how altitude symptoms are actually assessed and acted on.",
+      },
+      {
+        type: "prose",
+        body: "Download your mantra or bhajan audio before you leave, since it removes any dependency on connectivity holding once you are on the move. See Connectivity by Connection Type for what to expect on that front.",
+      },
+      { type: "heading", text: "PROTECTING PRACTICE TIME" },
+      {
+        type: "prose",
+        body: "On a trip this mobile, nobody schedules practice time for you. Protecting a few minutes for it, in a queue, on a drive, before sleep, is a personal responsibility rather than something the itinerary provides for. Claim the moment when it appears rather than waiting for a dedicated slot that, per the group above, is unlikely to arrive.",
+      },
     ],
   },
   {
@@ -813,23 +848,19 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
     title: "FAQs",
     icon: "HelpCircle",
     intro:
-      "Common questions about the Mansarovar Yatra, sourced from the operator briefing. Sections cover insurance, the kit provided, medical support, porters and horses, cash, the China group visa, and operator contacts.",
+      "Common questions about the Mansarovar Yatra. Sections cover insurance, the kit provided, medical support, porters and horses, accommodation, cash, the China group visa, and operator contacts. Provision details vary by operator, so treat answers below as things to confirm with yours rather than guarantees.",
     blocks: [
       { type: "heading", text: "INSURANCE" },
       {
         type: "accordion",
         items: [
           {
-            question: "Are we getting insurance through the travel agent (Everest Travels)?",
-            answer: "Yes. Comprehensive insurance is being provided specifically for the Mansarovar Yatra, including high-altitude coverage and medical evacuation if required.",
+            question: "Are we getting insurance through our travel agent?",
+            answer: "Operators commonly arrange comprehensive insurance for the Yatra, including high-altitude coverage and medical evacuation. Confirm with your operator whether this is included, and get the coverage details in writing before you rely on it.",
           },
           {
-            question: "Do participants need to purchase insurance separately for the Yatra?",
-            answer: "No. Insurance coverage is being arranged and provided as part of the Yatra.",
-          },
-          {
-            question: "Do we need to purchase travel insurance for July 7-17 on our own?",
-            answer: "No. Insurance for the Yatra period is already being provided.",
+            question: "Do we need to purchase travel insurance on our own?",
+            answer: "Confirm with your operator whether insurance for the Yatra period is included in your booking or needs to be arranged separately. Do not assume either way. If your operator does not provide it, arrange your own high-altitude and evacuation coverage before you travel.",
           },
         ],
       },
@@ -839,16 +870,16 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
         type: "accordion",
         items: [
           {
-            question: "What items are being provided by the travel agent / YPO?",
-            answer: "Duffle Bag, Backpack, Side Bag, Warm Cap, and Puffer Jacket (size S / M / L).",
+            question: "What items are typically provided by the operator?",
+            answer: "Operators commonly provide a duffle bag, backpack, side bag, warm cap and puffer jacket in a range of sizes. This is a common pattern, not a guarantee. Confirm the exact list with your operator before packing day, since an item you assumed was provided and pack against is one you will not have on the trek if it was not.",
           },
           {
-            question: "Is YPO providing two backpacks and a jacket?",
-            answer: "Yes. The provided kit includes two bags (a backpack and a side bag) along with a puffer jacket and the other items listed above.",
+            question: "Does the provided kit include two bags and a jacket?",
+            answer: "Confirm with your operator. Some operators provide two bags, a backpack and a side bag, alongside a puffer jacket and the other kit items, but this varies. Do not treat it as settled until your operator confirms it.",
           },
           {
             question: "Do we need sleeping bags during the Yatra?",
-            answer: "No. Sleeping bags are not required.",
+            answer: "Typically no, since accommodation along the route usually provides bedding, but confirm with your operator rather than leaving your own sleeping bag behind on that assumption.",
           },
         ],
       },
@@ -859,11 +890,11 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
         items: [
           {
             question: "Are emergency medical kits and medications available?",
-            answer: "Yes. The travel crew is equipped with essential medical kits and oxygen cylinders to handle emergencies during the journey.",
+            answer: "Operators typically carry emergency medical kits and oxygen cylinders with the travel crew. Confirm what your operator carries and how it is accessed during an emergency.",
           },
           {
             question: "Will a doctor accompany the group?",
-            answer: "No. A doctor does not accompany the group. The travel team carries the necessary medical supplies. In case of a serious medical emergency, the Chinese authorities can assist in transferring participants to the nearest medical camp for first aid and further assistance.",
+            answer: "Typically no. A doctor does not usually accompany the group, and the travel team carries medical supplies instead. Confirm this with your operator, and agree in advance, with your own physician, under what circumstances you would use supplemental oxygen, since conflicting in-the-moment advice has caused problems for past groups. In a serious medical emergency, local authorities can assist with transfer to the nearest medical facility.",
           },
         ],
       },
@@ -874,7 +905,7 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
         items: [
           {
             question: "Can porters and horses be booked now?",
-            answer: "Porters and horses are available on a user-pay basis. Bookings will be arranged one day in advance, and requirements will be discussed with the group in Lhasa.",
+            answer: "Porters and horses are typically available on a user-pay basis, with bookings arranged roughly a day in advance and requirements discussed with the group before the parikrama begins. Confirm the exact process, rates and lead time with your operator. See Money and Costs and Horses, Porters and the Parikrama for the rest of what to plan around.",
           },
         ],
       },
@@ -885,7 +916,7 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
         items: [
           {
             question: "What are the hotel accommodation details?",
-            answer: "Kathmandu: Marriott Hotel. Lhasa: St. Regis Hotel.",
+            answer: "Accommodation type and standard in Kathmandu and Lhasa vary by operator. Confirm your specific hotels and their standard with your operator before you travel.",
           },
         ],
       },
@@ -926,14 +957,10 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
       { type: "heading", text: "OPERATOR CONTACTS" },
       {
         type: "table",
-        headers: ["ROLE", "NAME", "DETAILS"],
+        headers: ["ROLE", "DETAILS"],
         rows: [
-          [
-            "Travel agency",
-            "Everest Travels (Rajan Tandan)",
-            "402 Fourth Floor, 25/14 East Patel Nagar, New Delhi 110008. Tel: +91 11 4446 7654. Mobile: +91 98109 06771.",
-          ],
-          ["Yatra Admin", "Isra", "+91 81785 60740"],
+          ["Travel agency", "Confirm current contact details directly with your booking agency."],
+          ["Yatra admin / group coordinator", "Confirm current contact details with your operator."],
         ],
       },
     ],
