@@ -978,7 +978,7 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
         type: "callout",
         tone: "warning",
         title: "A CLINICIAN DECISION, NOT A RULE",
-        body: "Whether to continue acetazolamide after you descend, and for how long, is a decision for your own clinician, not a fixed rule to follow from this site. Duration is normally tied to your ascent profile and time at altitude, and acetazolamide carries no taper requirement. See the Medicines and Diamox Protocol article for the full picture. An earlier version of this project got this wrong: it published one yatri's own prescription as general guidance. That has since been corrected, and no fixed buffer or day count is restated here.",
+        body: "Whether to continue acetazolamide after you descend, and for how long, is a decision for your own clinician, not a fixed rule to follow from this site. Duration is normally tied to your ascent profile and time at altitude, and acetazolamide carries no taper requirement. See the Medicines and Diamox Protocol article for the full picture.",
       },
       { type: "heading", text: "WHAT CARRIES FORWARD" },
       {
