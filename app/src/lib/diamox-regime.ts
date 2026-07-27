@@ -1,6 +1,10 @@
 /**
- * Canonical Mumbai-cohort Diamox (acetazolamide) regime, PRD v2.7.
- * Spans 28 Jun 2026 (T-9 test dose) through 21 Jul 2026 (post-descent buffer).
+ * Diamox (acetazolamide) dosing example, PRD v2.7.
+ * Mumbai-cohort trip dosing spans 6 Jul (T-1) through 19 Jul (D13).
+ * The bookend dates -- the 28 Jun test dose and the 20-21 Jul post-descent
+ * buffer -- are one yatri's own regimen as prescribed by their own doctor,
+ * not a protocol for every yatri. See reference-data.ts, "Medicines and
+ * Diamox Protocol", for the corresponding reader-facing copy.
  * 17 dosing days, 32 doses, 16 tabs of 250 mg (each dose = half a 250 mg tab = 125 mg).
  *
  * Anti-AI: no em-dashes, no en-dashes, no smart quotes, no emojis.
@@ -31,7 +35,7 @@ export const DIAMOX_REGIME: DiamoxDose[] = [
     mg: 125,
     tabs: 'half',
     schedule: 'evening',
-    use: 'Test dose (sulfa allergy + tolerance check)',
+    use: "One yatri's own test dose before starting (their own doctor's precaution)",
   },
   {
     dateISO: '2026-07-06',
@@ -196,7 +200,7 @@ export const DIAMOX_REGIME: DiamoxDose[] = [
     mg: 125,
     tabs: '1',
     schedule: 'twice-daily',
-    use: 'Post-descent buffer (do not stop abruptly)',
+    use: "One yatri's post-descent buffer (their own doctor's prescription)",
   },
   {
     dateISO: '2026-07-21',
@@ -207,7 +211,7 @@ export const DIAMOX_REGIME: DiamoxDose[] = [
     mg: 125,
     tabs: '1',
     schedule: 'twice-daily',
-    use: 'Post-descent buffer',
+    use: "One yatri's post-descent buffer (final day)",
   },
 ];
 
@@ -220,7 +224,7 @@ export const DIAMOX_REGIME_BY_DATE: Record<string, DiamoxDose> = Object.fromEntr
  * Shared by DayCard and DiamoxBookendCard.
  */
 export function describeDose(dose: DiamoxDose): string {
-  if (dose.type === 'test') return 'TEST DOSE - ' + dose.mg + ' mg evening (sulfa allergy + tolerance check)';
+  if (dose.type === 'test') return 'TEST DOSE - ' + dose.mg + ' mg evening (this yatri\'s own tolerance check before starting)';
   if (dose.type === 'start') return 'START - ' + dose.mg + ' mg evening (begin prophylaxis tonight)';
   if (dose.schedule === 'twice-daily') return dose.mg + ' mg morning + ' + dose.mg + ' mg evening (twice daily)';
   if (dose.schedule === 'morning') return dose.mg + ' mg morning';

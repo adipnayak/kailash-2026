@@ -109,7 +109,22 @@ export function ChartArea({
       className={'w-full ' + (className ?? '')}
       style={{ height }}
     >
-      <ResponsiveContainer width="100%" height="100%">
+      {/* recharts' ResponsiveContainer defaults initialDimension to
+          {width: -1, height: -1} and only measures the real size via
+          ResizeObserver in an effect that runs after the first commit. That
+          first render logs "width(-1) and height(-1)" every mount. Our
+          height is a known fixed number (never a guess), and the viewport
+          width is always a safe positive stand-in for the one frame before
+          ResizeObserver corrects it, so seeding initialDimension skips the
+          negative-size render (and its warning) entirely. */}
+      <ResponsiveContainer
+        width="100%"
+        height="100%"
+        initialDimension={{
+          width: typeof window === 'undefined' ? 0 : window.innerWidth,
+          height,
+        }}
+      >
         <AreaChart data={data} margin={m}>
           <defs>
             {series.map((s) => (

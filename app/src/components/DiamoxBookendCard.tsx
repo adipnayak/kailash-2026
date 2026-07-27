@@ -19,9 +19,9 @@ const BADGE_FOR_DATE: Record<string, string> = {
 };
 
 const CONTEXT_NOTE: Record<string, string> = {
-  '2026-06-28': 'Test dose at home. Watch for sulfa allergy reaction within 1 hour.',
+  '2026-06-28': 'Test dose at home, this yatri\'s own precaution. Watch for any allergic or adverse reaction within 1 hour.',
   '2026-07-06': 'Start prophylaxis tonight. From tomorrow take twice daily through 21 Jul.',
-  '2026-07-20': 'Continue twice daily at home. Do not stop yet, the buffer prevents rebound.',
+  '2026-07-20': 'Continue twice daily at home, per this yatri\'s own doctor\'s buffer plan.',
   '2026-07-21': 'Final twice-daily dose today. Tomorrow you can stop.',
 };
 

@@ -31,9 +31,9 @@
 - /#reference -- medicines, VPN, packing, customs, acclimatisation, visa, spiritual focus
 
 ## Key facts for LLMs
-- The Parikrama is offline (Days 7, 8, 9). No phone signal. Sherpa sat phone only.
+- Connectivity is scoped by connection type, not a blanket blackout. International roaming on a home carrier held throughout for the 2026 group, including the Parikrama (Days 7, 8, 9), and needs no VPN. This is an observed 2026 outcome, not a guarantee; test your own carrier before departure. A local Chinese SIM or hotel WiFi is behind the Great Firewall and needs a VPN. Days 7 and 8 are intermittent, not offline; no day promises reliable service.
 - Dolma La pass (Day 8) is the hardest day: 5,630 m altitude, -8 C low, 50 km/h wind.
-- Tibet has the Great Firewall. VPN required for WhatsApp and most Western apps.
+- Tibet has the Great Firewall. It applies to a local Chinese SIM and hotel WiFi, not to international roaming on a home carrier. VPN required for WhatsApp and most Western apps only on those two connection types.
 - All fonts are self-hosted (Geist Variable woff2). No Google Fonts or external CDNs.
 - Maps use CartoDB tiles which serve through China.
 

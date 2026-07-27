@@ -279,6 +279,10 @@ export function CityTracker({ phase }: Props) {
 
   const stripRef = useRef<HTMLOListElement>(null);
 
+  // Right-edge scroll fade. Whether it should show is computed further
+  // down, once `chain` (and therefore the strip's content) is known.
+  const [hasOverflow, setHasOverflow] = useState(false);
+
   // -------------------------------------------------------------------------
   // Geo fetch on first mount (only if no localStorage hit).
   // -------------------------------------------------------------------------
@@ -359,6 +363,26 @@ export function CityTracker({ phase }: Props) {
   const isFallbackEntry = cohortKey === 'FALLBACK';
 
   // -------------------------------------------------------------------------
+  // Right-edge scroll fade. The strip is an intentional overflow-x-auto
+  // scroller, but with no affordance the trailing pill just looks clipped.
+  // Only fade when there is actually more to scroll to, re-checked on
+  // resize and whenever the chain's length changes (cohort resolves async).
+  // -------------------------------------------------------------------------
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+
+    function checkOverflow() {
+      if (!strip) return;
+      setHasOverflow(strip.scrollWidth > strip.clientWidth + 1);
+    }
+
+    checkOverflow();
+    window.addEventListener('resize', checkOverflow);
+    return () => window.removeEventListener('resize', checkOverflow);
+  }, [chain.length]);
+
+  // -------------------------------------------------------------------------
   // Auto-scroll current pill into view (strip-local, never window scroll).
   // -------------------------------------------------------------------------
   useEffect(() => {
@@ -395,7 +419,17 @@ export function CityTracker({ phase }: Props) {
         ref={stripRef}
         aria-label="Yatra route"
         className="flex gap-2 overflow-x-auto"
-        style={{ overscrollBehaviorX: 'contain' }}
+        style={{
+          overscrollBehaviorX: 'contain',
+          ...(hasOverflow
+            ? {
+                WebkitMaskImage:
+                  'linear-gradient(to right, black 0, black calc(100% - 28px), transparent 100%)',
+                maskImage:
+                  'linear-gradient(to right, black 0, black calc(100% - 28px), transparent 100%)',
+              }
+            : {}),
+        }}
       >
         {chain.map((city, i) => {
           // For after phase: all done except last (current).
