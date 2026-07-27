@@ -408,6 +408,65 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
   },
 
   {
+    id: "money-and-costs",
+    title: "Money and Costs",
+    icon: "Wallet",
+    intro:
+      "What the parikrama actually costs against what most yatris carry, and why the gap catches people out. Rates below are as of July 2026 and will drift; confirm current pricing with your operator before you travel.",
+    blocks: [
+      { type: "heading", text: "THE RATE CARD (AS OF JULY 2026)" },
+      {
+        type: "table",
+        headers: ["ITEM", "COST", "NOTE"],
+        rows: [
+          ["Suggested cash to carry", "5,000 Yuan", "A carry recommendation, not a separate charge"],
+          ["Horse and porter combo", "4,000 Yuan", "You cannot take a horse without a porter"],
+          ["Porter only", "1,500 Yuan", "-"],
+          ["Ashtapad", "500 Yuan per head", "3 to 4 hour round trip from Darchen"],
+          ["Tips for horsemen and porters", "Not documented", "Open gap. Do not guess. See below."],
+        ],
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        title: "RATES DRIFT",
+        body: "These figures are as of July 2026, supplied by yatris who were on the ground that month. Confirm current pricing with your operator before you travel. Do not treat them as fixed.",
+      },
+      { type: "heading", text: "THE ARITHMETIC THAT EXPLAINS THE COMPLAINTS" },
+      {
+        type: "prose",
+        body: "Carry the suggested 5,000 Yuan. Book a horse and porter for the parikrama (4,000 Yuan) and do Ashtapad (500 Yuan per head), and 4,500 Yuan is already committed before a single meal, before any shopping, and before any tip. That leaves 500 Yuan out of the original 5,000 Yuan for food, shopping and tips across the entire trip. Yatris in the July 2026 group reported running short of cash for exactly this reason, and for two of them it materially constrained the trip.",
+      },
+      {
+        type: "prose",
+        body: "Ashtapad is worth the 500 Yuan. It was named the high point of the trip by more people than Dolma La, and it costs an eighth of the horse and porter combo.",
+      },
+      { type: "heading", text: "TIPS FOR HORSEMEN AND PORTERS" },
+      {
+        type: "callout",
+        tone: "warning",
+        title: "OPEN GAP, NOT A FIGURE",
+        body: "Tipping norms for horsemen and porters are not documented for this route. This article will not guess a number or offer a range. Treat any tip as a separate discretionary line on top of the 500 Yuan of headroom above, budget for it accordingly, and confirm expectations with your operator or group before the parikrama begins.",
+      },
+      { type: "heading", text: "HOW PAYMENT ACTUALLY WORKS" },
+      {
+        type: "unordered-list",
+        items: [
+          "Horses, porters and Ashtapad are user-pay services. The operator does not include them in the trip cost.",
+          "Bookings are made roughly a day in advance, not before you leave home.",
+          "Requirements are arranged with the group before the parikrama begins, once the group can see who wants a horse, who wants a porter only, and who is doing Ashtapad.",
+          "These are cash transactions in Yuan. Card and app payment options covered elsewhere on this site (see Connectivity Playbook and Apps and Connectivity in Tibet / China) are unreliable outside major hotels and airports, so plan to pay for these services in cash.",
+        ],
+      },
+      { type: "heading", text: "IF YOU RUN OUT" },
+      {
+        type: "prose",
+        body: "There is no documented ATM or card fallback for the parikrama leg. If your cash is running low, say so to your operator and group early, before a payment is due, rather than after. Plan your carry amount against the arithmetic above rather than assuming a top-up option on route.",
+      },
+    ],
+  },
+
+  {
     id: "bag-transitions",
     title: "Bag Transitions - The 4-Bag System",
     icon: "Backpack",
@@ -755,7 +814,7 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
         items: [
           {
             question: "Do we need to carry cash? How much?",
-            answer: "We recommend 5,000 Yuan in cash. Carrying more is personal preference.",
+            answer: "5,000 Yuan is a starting carry recommendation, not a sufficient total for the trip. Horse, porter and Ashtapad costs alone can commit most of that amount before you have paid for a single meal, done any shopping, or left anything for a tip. See the Money and Costs reference article for the full rate card and the arithmetic behind this. Carrying more than 5,000 Yuan is worth planning for rather than treating 5,000 as a ceiling.",
           },
         ],
       },
