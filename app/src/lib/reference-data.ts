@@ -30,6 +30,33 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
     title: "Medicines and Diamox Protocol",
     icon: "Pill",
     blocks: [
+      {
+        type: "callout",
+        tone: "critical",
+        title: "TALK TO YOUR DOCTOR FIRST",
+        body: "Diamox (acetazolamide) is a prescription medicine. Nothing on this page is a prescription or medical advice. See your own doctor before you start it, share your full medical and allergy history, and let your doctor set your dose, start date and stop date. Everything below is context for that conversation, not a substitute for it.",
+      },
+      { type: "heading", text: "IS THIS A HIGH-RISK ASCENT PROFILE" },
+      {
+        type: "prose",
+        body: "The CDC Yellow Book grades ascent risk for acute mountain sickness on two things: how high you sleep on your first day at altitude, and how fast you gain sleeping altitude after that. Sleeping above 3,400 m on day one at altitude is its own highest-risk band by that guidance, and so is gaining more than 500 m a day in sleeping altitude above 3,000 m without an extra acclimatization day for every 1,000 m gained.",
+      },
+      {
+        type: "prose",
+        body: "This itinerary does both. Day 4 goes from 1,380 m in Kathmandu to sleeping at 3,656 m in Lhasa in a single day, arriving by air. Day 5 adds a further 1,014 m to a 4,670 m sleeping altitude, with no extra acclimatization day built in for that jump. Later on the route you sleep above 4,700 m on multiple nights and cross Dolma La at 5,630 m, above the roughly 5,200 m ceiling the same guidance gives for what the body can fully adjust to.",
+      },
+      {
+        type: "callout",
+        tone: "warning",
+        title: "HIGH-RISK ASCENT PROFILE",
+        body: "By the Yellow Book's own criteria, this is a high-risk ascent profile. For high-risk profiles, that guidance strongly recommends acetazolamide prophylaxis and carrying dexamethasone for emergency use. It does not say the drug, or any one dose of it, applies to every person on every itinerary. Whether you take it, and at what dose, is a decision for you and your own doctor, made with this risk profile in front of them.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        title: "ON THE 125 MG DOSE",
+        body: "125 mg twice daily is a common prophylactic dose for adults in published guidance, usually started the day before ascent. It is a common dose, not the dose: published guidance gives 250 mg twice daily for body weight over 100 kg, pediatric dosing is by body weight, and your own doctor may set something different for your history. Confirm your dose, start date and stop date with your doctor before you travel.",
+      },
       { type: "heading", text: "MASTER MEDICINES LIST" },
       {
         type: "table",
@@ -54,15 +81,21 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
         type: "table",
         headers: ["QUESTION", "STANDARD ANSWER", "YATRI-SPECIFIC CHECK"],
         rows: [
-          ["What is it", "Carbonic anhydrase inhibitor. Increases respiratory drive at altitude. Speeds acclimatization.", "Confirm at doctor consult."],
+          ["What is it", "Carbonic anhydrase inhibitor. Stimulates ventilation, which is how it speeds acclimatization. Expect a raised respiratory rate as part of that mechanism.", "Confirm at doctor consult."],
           ["When to start", "T-3 to T-2 before arriving at the first high-altitude location.", "Doctor-led decision."],
-          ["Standard dose (prophylaxis)", "125 mg twice daily for most adults. 250 mg twice daily if higher risk.", "Doctor sets per yatri."],
+          ["Common dose (prophylaxis)", "125 mg twice daily is a common prophylactic dose for most adults. Published guidance gives 250 mg twice daily for body weight over 100 kg. Not the dose for everyone.", "Doctor sets per yatri."],
           ["Duration", "Normally tied to your ascent profile and time at altitude; your doctor sets the end date. One yatri's own clinician had them continue twice daily through their return-home day plus a 1 to 2 day buffer, shown as an example in the regime calendar below.", "Doctor confirms exact dose and end date."],
           ["Taper", "Most protocols do not require a taper at this dose.", "Doctor confirms."],
           ["Sulfa allergy check", "Acetazolamide is a non-antibiotic sulfonamide. Cross-reactivity with sulfonamide antibiotics is not established.", "A history of severe drug allergy still warrants clinician review before starting."],
           ["Alternative to Diamox", "Ginkgo Biloba (less effective but viable), if your doctor chooses not to prescribe Diamox for any reason.", "Doctor confirms alternative dose."],
           ["Pregnancy or breastfeeding", "Discuss with doctor.", "Doctor confirms."],
         ],
+      },
+      {
+        type: "callout",
+        tone: "critical",
+        title: "PULSE AND SPO2 ARE NOT A VERDICT",
+        body: "Do not read a pulse or SpO2 number on its own and decide you are fine, or not fine. Both move for many reasons at altitude, including Diamox itself, dehydration, exertion and altitude illness, and a rising pulse is not a sign the drug is working. Follow your own doctor's plan for what to watch and when to act, and seek help for symptoms that worsen or feel wrong to you, rather than for a number on a screen.",
       },
       { type: "heading", text: "CAPSULES VS TABLETS - DO NOT SPLIT CAPSULES" },
       {
@@ -120,6 +153,12 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
           ["Severe rash or Stevens-Johnson", "Rare but serious", "Spreading rash, fever", "Stop drug. Emergency immediately."],
           ["Severe metabolic acidosis", "Rare", "Confusion, deep rapid breathing", "Stop drug. Doctor immediately."],
         ],
+      },
+      {
+        type: "callout",
+        tone: "info",
+        title: "SLEEP, AS REPORTED BY THE JULY 2026 GROUP",
+        body: "Yatris in the July 2026 group reported it taking longer to fall asleep. Two of the side effects in the table above, the tingling in fingers and toes and the more frequent trips to pee, plausibly explain part of that, and altitude itself disrupts sleep independent of any medication. This is one group's observation, not a claimed mechanism, and it does not change your dose or your own doctor's plan.",
       },
       { type: "heading", text: "CLASS-LEVEL DRUG INTERACTIONS TO DISCUSS WITH THE DOCTOR" },
       {
