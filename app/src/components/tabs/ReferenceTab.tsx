@@ -331,6 +331,14 @@ export function ReferenceTab() {
             Reference articles covering every operational and safety topic for the yatra.
             Jump directly to any section below.
           </p>
+          <div className="mt-4 rounded-none border-l-4 border-sacred bg-card px-4 py-3">
+            <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-sacred">
+              Route scope
+            </p>
+            <p className="text-sm text-foreground leading-relaxed">
+              This site documents the July 2026 Kathmandu to Lhasa to Purang route. Other routes, including the Kerung overland route and the Indian MEA Lipulekh route, differ materially in day structure, altitudes, bag handling and connectivity.
+            </p>
+          </div>
         </div>
       </section>
 
