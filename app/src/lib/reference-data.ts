@@ -837,6 +837,29 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
         title: "THE DESCENT RULE",
         body: "If symptoms worsen or are not clearly improving in 12 to 24 hours, descend. Pride at altitude kills. The yatri who insists on continuing through moderate AMS to \"not miss Dolma La\" is the yatri who needs evacuation.",
       },
+      {
+        type: "callout",
+        tone: "critical",
+        title: "SYMPTOMS DECIDE, NOT PULSE OR SPO2",
+        body: "The table above is the escalation path, and it stays the escalation path regardless of what a pulse or SpO2 reading shows at the same time. Confusion, loss of coordination, breathlessness at rest, and cough with pink frothy sputum mean descend now, on their own. Do not interpret pulse or SpO2 in isolation, and do not let a reading talk you out of descending when the symptoms above are present.",
+      },
+      { type: "heading", text: "SPO2 AND PULSE, AS ONE GROUP OBSERVED THEM" },
+      {
+        type: "prose",
+        body: "Yatris in the July 2026 group recorded oxygen saturation readings in the 70s, and at times below 60, with heart rates of 100 to 110. Being unprepared for numbers like these was the loudest single complaint in the post-trip survey, so it is stated here plainly rather than left for someone to discover for themselves at altitude.",
+      },
+      {
+        type: "callout",
+        tone: "critical",
+        title: "ONE GROUP'S READINGS, NOT A SAFETY THRESHOLD",
+        body: "The numbers above describe what one group's oximeters showed on one departure. They are not a target, not a normal range, and not a threshold to measure yourself against. Do not use them to decide you are fine, and do not use them to decide you are not fine. The AMS Symptom Escalation Flow above, using what you feel and how you are functioning rather than a number on a screen, is what decides that.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        title: "WHY THE READING ITSELF CAN MISLEAD YOU",
+        body: "Oximeter readings at altitude are unreliable for ordinary reasons that have nothing to do with altitude illness: cold fingers and poor peripheral perfusion both suppress the reading on their own. A low number can mean your hands are cold. It can also mean something serious. The reading alone cannot tell you which, which is one more reason to read it alongside how you feel and how you are functioning, never on its own.",
+      },
       { type: "heading", text: "WHAT THE OPERATOR DOES AT ALTITUDE" },
       {
         type: "unordered-list",
@@ -848,10 +871,36 @@ export const REFERENCE_ARTICLES: RefArticle[] = [
           "China phone issued to the group for low-grade emergencies.",
         ],
       },
+      { type: "heading", text: "OXYGEN STRATEGY - DECIDE BEFORE YOU GO" },
+      {
+        type: "prose",
+        body: "Agree in advance with your own physician under what circumstances you would use supplemental oxygen, before you are at altitude and someone is asking you to decide in the moment. The July 2026 group received conflicting advice in the moment, and that inconsistency, more than any single reading or symptom, was the problem.",
+      },
+      {
+        type: "callout",
+        tone: "info",
+        title: "CONFIRM WITH YOUR OPERATOR, DO NOT ASSUME",
+        body: "Operators typically carry oxygen cylinders, and a doctor typically does not accompany the group. Confirm both of these with your own operator rather than assuming either, and bring your physician's guidance with you so the in-the-moment decision is one you already made, not one you are making for the first time at altitude.",
+      },
       { type: "heading", text: "ACCLIMATIZATION-DAY DISCIPLINE" },
       {
         type: "prose",
         body: "Day 3 evening and Day 4 (Lhasa) are mandatory acclimatization. The yatri who treats Day 4 as \"extra Lhasa sightseeing\" and walks 8 km plus Potala steps without pacing can trigger AMS by Day 5. Pace decisions on Day 3 to 4 determine Day 8 outcomes.",
+      },
+      { type: "heading", text: "REST AS STRATEGY" },
+      {
+        type: "prose",
+        body: "Your target is to be at your fittest when the parikrama starts, not when you land. Decline optional sightseeing in the days before if it costs you rest: the group's own phrase for this was to contain your energies.",
+      },
+      { type: "heading", text: "FITNESS IS NECESSARY, NOT SUFFICIENT" },
+      {
+        type: "prose",
+        body: "Altitude cannot be trained for at sea level, and it affects the fittest people in the group as readily as anyone else. Being fit does not exempt you from AMS, HACE or HAPE, and it is not a substitute for pacing, hydration or the acclimatization days built into the itinerary. Longer acclimatization is always better than more fitness.",
+      },
+      { type: "heading", text: "DOLMA LA IS A HAZARD, NOT JUST AN ALTITUDE" },
+      {
+        type: "prose",
+        body: "Dolma La is narrow, and the surface underfoot mixes slush, ice and standing water, with weather that can turn without warning. This is where waterproof, ankle-supporting boots and two walking sticks stop being comfort items and start being what keeps you upright. See Horses, Porters and the Parikrama for the walking stretch on the descent that every rider must cover on foot, regardless of whether you have booked a horse.",
       },
     ],
   },
